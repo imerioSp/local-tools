@@ -18,6 +18,8 @@ a:hover{text-decoration:underline}
 .nav{display:flex;flex-wrap:wrap;gap:.25rem .9rem}
 .nav a{color:var(--accent-2);text-decoration:none;font-weight:600;padding:.35rem 0;min-height:44px;display:inline-flex;align-items:center}
 .nav a:hover{text-decoration:underline}
+.lang-toggle{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:.4rem .6rem;border-radius:10px;border:1px solid #334155;background:#1C232E;color:#E6EDF3;font:inherit;font-size:1.05rem;font-weight:600;text-decoration:none;cursor:pointer;margin-left:.2rem}
+.lang-toggle:hover{background:#252E3C;color:#99F6E4;text-decoration:none}
 main{padding-block:1.25rem 2rem}
 h1{margin:.2rem 0 .5rem;font-size:clamp(1.6rem,5vw,2.2rem);line-height:1.2}
 h2{margin:1.6rem 0 .6rem;font-size:clamp(1.1rem,3vw,1.35rem)}
@@ -39,7 +41,7 @@ footer{margin-top:2rem;border-top:1px solid var(--border);padding:1rem 0 2rem;co
       <a href="index.en.html#categorie">Categories</a>
       <a href="index.en.html#tutti-i-tool">All tools</a>
       <a href="cookies.en.html" aria-current="page">Cookies</a>
-    </nav>
+    <a class="lang-toggle" lang="it" hreflang="it" href="cookies.html" aria-label="Sito in italiano" title="Sito in italiano">IT</a></nav>
   </div>
 </header>
 <main class="wrap">
@@ -67,7 +69,7 @@ footer{margin-top:2rem;border-top:1px solid var(--border);padding:1rem 0 2rem;co
 <footer>
   <div class="wrap foot">
     <div class="foot-links">
-      <span><strong>Language</strong>: <a href="index.html" lang="it" title="Sito in italiano">it</a> · <a href="cookies.en.html" aria-current="page">en</a></span>
+      <span><strong>Language</strong>: <a href="cookies.html" lang="it" title="Sito in italiano">it</a> · <a href="cookies.en.html" aria-current="page">en</a></span>
     </div>
     <div class="foot-links">
       <span><strong>Support the project</strong>: <a href="https://ko-fi.com/imeriosp" rel="noopener">Ko-fi</a> · <a href="https://www.paypal.me/ispagnuolo" rel="noopener">PayPal</a></span>
