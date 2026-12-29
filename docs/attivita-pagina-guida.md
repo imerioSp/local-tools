@@ -24,3 +24,11 @@ Dare a chiunque apra il repo una pagina unica, leggibile anche senza installare 
 1. Antigravity CLI disegna la UX ("how to use" del repo) e la documenta in un `*.md`.
 2. Orchestratore dà l'ok sul disegno.
 3. Con l'ok, Antigravity CLI implementa; poi commit e review.
+
+## Aggiornamento 2026-12-29 (richiesta Imerio)
+Prendere ispirazione da https://openbot-scripts.pages.dev/ per:
+- **Donazione**: link semplici Ko-fi e PayPal in footer (niente widget, nessun tracciamento).
+- **Privacy / Termini / Cookie**: note legali chiare + pagine dedicate (privacy, termini, cookie) coerenti con un sito statico che non raccoglie dati.
+- **Multilingua**: opzione italiano/inglese almeno (il repo ha già guide e README it/en); selettore lingua visibile, contenuto leggibile anche senza JavaScript.
+
+Vincoli invariati: nessuna spesa, nessun deploy senza ok di Imerio, pagina statica (HTML/CSS; JS solo se serve per il cambio lingua e non blocca la lettura).
