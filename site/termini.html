@@ -3,50 +3,110 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Termini d'uso — local-tools</title>
+<title>Termini d'uso</title>
+<script>(function(){try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=(t==='light'?'light':'dark');}catch(e){document.documentElement.dataset.theme='dark';}})();</script>
 <style>
-:root{--bg:#0B0D10;--surface:#141921;--surface-2:#1C232E;--text:#E6EDF3;--text-2:#9AA6B2;--accent:#5EEAD4;--accent-2:#38BDF8;--border:#26303D;--focus:#FBBF24;--radius:14px;--sans:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,monospace;--wrap:1120px}
+:root{color-scheme:dark;--bg:#0B0D10;--bg-soft:#10141A;--surface:#141921;--surface-2:#1C232E;--text:#E6EDF3;--text-2:#A7B4C2;--accent:#5EEAD4;--accent-2:#7DD3FC;--border:#26303D;--focus:#FBBF24;--radius:16px;--sans:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,monospace;--wrap:1120px;--shadow:0 8px 24px rgba(0,0,0,.35);--on-canvas:#E6EDF3;--on-canvas-2:#B6C3D1;--header-bg:rgba(11,13,16,.92);--th-bg:#1A222C;--th-text:#CBD5E1;--code-bg:#16202A;--code-text:#99F6E4;--code-border:#253342;--btn-p-bg:#5EEAD4;--btn-p-text:#06201D;--btn-p-hover:#99F6E4;--btn-s-bg:#1C232E;--btn-s-text:#E6EDF3;--btn-s-border:#334155;--btn-s-hover:#252E3C;--badge-bg:#0F2A24;--badge-text:#6EE7B7;--badge-border:#1D5C4B;--row-alt:#18202A}
+:root[data-theme="light"]{color-scheme:light;--bg:#0B0D10;--bg-soft:#10141A;--surface:#FFFFFF;--surface-2:#F3F6FA;--text:#18212B;--text-2:#4B5B6B;--accent:#0F766E;--accent-2:#155E75;--border:#D8E1EA;--focus:#B45309;--shadow:0 8px 24px rgba(24,33,43,.08);--on-canvas:#E6EDF3;--on-canvas-2:#C5D1DD;--header-bg:rgba(11,13,16,.92);--th-bg:#111827;--th-text:#F8FAFC;--code-bg:#EEF2FF;--code-text:#3730A3;--code-border:#D7DCEF;--btn-p-bg:#5EEAD4;--btn-p-text:#06201D;--btn-p-hover:#99F6E4;--btn-s-bg:#FFFFFF;--btn-s-text:#18212B;--btn-s-border:#D8E1EA;--btn-s-hover:#F3F6FA;--badge-bg:#ECFDF5;--badge-text:#065F46;--badge-border:#A7F3D0;--row-alt:#F8FAFC}
 *{box-sizing:border-box}
-body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.55;font-size:16px}
+html{scroll-padding-top:5.5rem;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;font-family:var(--sans);background-color:#0B0D10;background-image:radial-gradient(rgba(148,163,184,.13) 1px,transparent 1px);background-size:22px 22px;color:var(--text);line-height:1.55;font-size:16px}
 a{color:var(--accent-2)}
 a:hover{text-decoration:underline}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:clamp(16px,4vw,24px)}
-.site-header{position:sticky;top:0;z-index:10;background:rgba(11,13,16,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.site-header{position:sticky;top:0;z-index:10;background:#0B0D10;background:var(--header-bg);backdrop-filter:blur(12px);border-bottom:1px solid #26303D}
 .topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1rem;padding-block:.75rem}
-.brand{font-size:1.1rem;font-weight:700;color:var(--text);text-decoration:none;white-space:nowrap}
-.nav{display:flex;flex-wrap:wrap;gap:.25rem .9rem}
-.nav a{color:var(--accent-2);text-decoration:none;font-weight:600;padding:.35rem 0;min-height:44px;display:inline-flex;align-items:center}
-.nav a:hover{text-decoration:underline}
-main{padding-block:1.25rem 2rem}
-h1{margin:.2rem 0 .5rem;font-size:clamp(1.6rem,5vw,2.2rem);line-height:1.2}
-h2{margin:1.6rem 0 .6rem;font-size:clamp(1.1rem,3vw,1.35rem)}
+.brand{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;color:#5EEAD4;text-decoration:none}
+.brand:hover{text-decoration:none;color:#99F6E4}
+.brand-mark{display:block;width:28px;height:28px}
+.nav{display:flex;flex-wrap:wrap;gap:.2rem .8rem;align-items:center}
+.nav a{color:#C9D5E1;text-decoration:none;font-weight:600;padding:.35rem 0;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{color:#5EEAD4;text-decoration:none}
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:.4rem .6rem;border-radius:10px;border:1px solid #334155;background:#1C232E;color:#E6EDF3;font:inherit;font-size:1.05rem;cursor:pointer;margin-left:.2rem}
+.theme-toggle:hover{background:#252E3C}
+main{padding-block:1.5rem 2.5rem}
+.hero{padding:clamp(1.2rem,3vw,2rem) 0 1rem}
+h1{margin:.1rem 0 .7rem;font-size:clamp(1.9rem,5.5vw,3rem);line-height:1.12;letter-spacing:-.02em;max-width:14ch;color:var(--on-canvas)}
+h2{margin:2rem 0 .75rem;font-size:clamp(1.25rem,3.5vw,1.7rem);letter-spacing:-.01em;color:var(--on-canvas)}
+#categorie>p,#tutti-i-tool+p{color:var(--on-canvas-2)}
 p,li{max-width:72ch}
-.back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:.5rem;font-weight:600}
-footer{margin-top:2rem;border-top:1px solid var(--border);padding:1rem 0 2rem;color:var(--text-2);font-size:.92rem}
+.lead{color:var(--on-canvas-2);max-width:62ch;margin:.2rem 0 0;font-size:1.05rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.4rem 0 .25rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.75rem 1.15rem;border-radius:12px;font-weight:700;font-size:.96rem;text-decoration:none;border:1px solid transparent;transition:transform .12s ease,box-shadow .12s ease,background-color .12s ease}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn-primary{background:var(--btn-p-bg);color:var(--btn-p-text);box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.btn-primary:hover{background:var(--btn-p-hover)}
+.btn-secondary{background:var(--btn-s-bg);color:var(--btn-s-text);border-color:var(--btn-s-border)}
+.btn-secondary:hover{background:var(--btn-s-hover)}
+.btn-accent{background:var(--btn-s-bg);color:var(--accent);border-color:var(--btn-s-border)}
+.btn-accent:hover{background:var(--btn-s-hover)}
+.box,.note,.cat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.05rem 1.15rem;box-shadow:var(--shadow)}
+.box{border-left:4px solid var(--accent);margin:1rem 0}
+.box h2,.note h2,.cat h3{color:var(--text)}
+.box h2,.note h2{margin:.1rem 0 .6rem;font-size:1.1rem}
+.box ol{margin:.4rem 0 .6rem 1.2rem;padding:0}
+.box li,.cat li{margin:.3rem 0}
+.cat-grid{display:grid;grid-template-columns:1fr;gap:1rem;margin:1rem 0}
+.cat h3{margin:.1rem 0 .5rem;font-size:1rem}
+.cat ul{margin:0;padding-left:1.1rem}
+.cat li a,td[data-label="Tool"] a{display:inline-flex;align-items:center;min-height:44px;padding:.1rem 0}
+@media(min-width:640px){.cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){.cat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1rem 0}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;font-size:.95rem}
+th,td{padding:.65rem .75rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--border)}
+th{background:var(--th-bg);color:var(--th-text);font-weight:600}
+tr:nth-child(even){background:var(--row-alt)}
+code{background:var(--code-bg);color:var(--code-text);border:1px solid var(--code-border);padding:.1rem .35rem;border-radius:.3rem;font-size:.85em;font-family:var(--mono);word-break:break-word}
+.v{display:inline-block;padding:.05rem .5rem;border-radius:999px;font-weight:700;white-space:nowrap;background:var(--badge-bg);color:var(--badge-text);border:1px solid var(--badge-border)}
+@media(max-width:959px){
+  table,thead,tbody,th,td,tr{display:block;width:100%}
+  thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,1,1);white-space:nowrap;border:0}
+  tr{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:.85rem;padding:.25rem 0;overflow:hidden}
+  tr:nth-child(even){background:var(--surface)}
+  td{display:grid;grid-template-columns:minmax(7.5rem,38%) 1fr;gap:.5rem;padding:.55rem .85rem;border-bottom:1px solid var(--border);align-items:start}
+  td:last-child{border-bottom:0}
+  td::before{content:attr(data-label);font-weight:700;color:var(--text-2);font-size:.88rem}
+  td[data-label="Tool"]{font-size:1rem}
+}
+footer{margin-top:2rem;border-top:1px solid #26303D;padding:1rem 0 2rem;color:#A7B4C2;font-size:.92rem;background:rgba(11,13,16,.55)}
 .foot{display:flex;flex-direction:column;gap:.6rem}
 .foot a{min-height:44px;display:inline-flex;align-items:center}
 .foot-links{display:flex;flex-wrap:wrap;gap:.2rem .9rem;align-items:center}
-.foot-note{margin:.4rem 0 0;max-width:none}
+.foot-note{margin:.4rem 0 0;max-width:none;color:#A7B4C2}
 @media(min-width:720px){.foot{flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:flex-start}}
+section[id],h2[id]{scroll-margin-top:5.5rem}
+
+main{padding-block:1.25rem 2rem}
+h1{margin:.2rem 0 .5rem;font-size:clamp(1.6rem,5vw,2.2rem);line-height:1.2;color:var(--on-canvas)}
+h2{margin:1.6rem 0 .6rem;font-size:clamp(1.1rem,3vw,1.35rem);color:var(--text)}
+.legal{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.1rem 1.15rem;box-shadow:var(--shadow);margin-top:1rem}
+.legal h1{color:var(--text)}
+.legal h2{color:var(--text)}
+.back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:.5rem;font-weight:600}
 </style>
 </head>
 <body>
 <header class="site-header">
   <div class="wrap topbar">
-    <a class="brand" href="index.html">local-tools</a>
+    <a class="brand" href="index.html" aria-label="Home">
+      <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 3l8 4.5-8 4.5-8-4.5Z"/><path d="m4 12 8 4.5 8-4.5"/><path d="m4 16.5 8 4.5 8-4.5"/></svg>
+    </a>
     <nav class="nav" aria-label="Sezioni">
       <a href="index.html#come-si-usa">Come si usa</a>
       <a href="index.html#categorie">Categorie</a>
       <a href="index.html#tutti-i-tool">Tutti i tool</a>
       <a href="termini.html" aria-current="page">Termini</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Cambia tema" title="Cambia tema">◐</button>
     </nav>
   </div>
 </header>
 <main class="wrap">
   <p><a class="back" href="index.html">← Torna alla guida</a></p>
-  <h1>Termini d'uso</h1>
-<p>Termini d'uso del sito statico del repository local-tools (<a href="https://github.com/imerioSp/local-tools" rel="noopener">https://github.com/imerioSp/local-tools</a>).</p>
+  <div class="legal">
+  <h1>Termini d'uso</h1><p>Termini d'uso del sito statico del repository local-tools (<a href="https://github.com/imerioSp/local-tools" rel="noopener">https://github.com/imerioSp/local-tools</a>).</p>
 <h2>Oggetto e uso libero</h2>
 <p>Questo sito è un sito statico informativo la cui pagina guida elenca solo link a file README su GitHub. L'accesso e la consultazione sono liberi e gratuiti: non è previsto alcun modulo, account utente, cookie proprio, analytics, tracciamento o pubblicità, e il sito non raccoglie dati personali.</p>
 <h2>Titolare e contatti</h2>
@@ -66,10 +126,12 @@ footer{margin-top:2rem;border-top:1px solid var(--border);padding:1rem 0 2rem;co
 <p>I presenti termini sono disciplinati dalla legge italiana, fatti salvi eventuali diritti inderogabili previsti dalla normativa applicabile. Il titolare si riserva di modificare questi termini in qualsiasi momento, pubblicando la versione aggiornata su questa pagina.</p>
 <p>Ultimo aggiornamento: 29/12/2026.</p>
 </main>
+  </div>
+</main>
 <footer>
   <div class="wrap foot">
     <div class="foot-links">
-      <span><strong>Lingua</strong>: <a href="index.html">it</a> · <a href="../docs/guida.en.md" lang="en" title="Guida completa in inglese">en</a></span>
+      <span><strong>Lingua</strong>: <a href="index.html" aria-current="page">it</a> · <a href="../docs/guida.en.md" lang="en" title="Guida completa in inglese">en</a></span>
     </div>
     <div class="foot-links">
       <span><strong>Supporta il progetto</strong>: <a href="https://ko-fi.com/imeriosp" rel="noopener">Ko-fi</a> · <a href="https://www.paypal.me/ispagnuolo" rel="noopener">PayPal</a></span>
@@ -80,5 +142,6 @@ footer{margin-top:2rem;border-top:1px solid var(--border);padding:1rem 0 2rem;co
   </div>
   <div class="wrap"><p class="foot-note">Sito statico: nessun cookie, nessun tracker, nessun dato raccolto.</p></div>
 </footer>
+<script>(function(){var b=document.getElementById('theme-toggle');if(!b)return;function u(){var d=document.documentElement.dataset.theme!=='light';b.textContent=d?'☀':'☾';b.setAttribute('aria-label',d?'Passa al tema chiaro':'Passa al tema scuro');b.setAttribute('title',d?'Passa al tema chiaro':'Passa al tema scuro');}u();b.addEventListener('click',function(){var n=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=n;try{localStorage.setItem('theme',n);}catch(e){}u();});})();</script>
 </body>
 </html>
