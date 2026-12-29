@@ -3,19 +3,49 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Termini — local-tools</title>
-<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:2rem;color:#1f2937;background:#f9fafb;line-height:1.55}
-h1{margin-top:0}
+<title>Termini d'uso — local-tools</title>
+<style>
+:root{--bg:#F7F8FA;--surface:#FFFFFF;--surface-2:#EEF2F7;--text:#1F2937;--text-2:#5F6B7A;--accent:#0F766E;--accent-2:#155E75;--border:#D7DEE7;--focus:#B45309;--radius:14px;--sans:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,monospace;--wrap:1120px}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.55;font-size:16px}
+a{color:var(--accent-2)}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:clamp(16px,4vw,24px)}
+.site-header{position:sticky;top:0;z-index:10;background:rgba(247,248,250,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1rem;padding-block:.75rem}
+.brand{font-size:1.1rem;font-weight:700;color:var(--text);text-decoration:none;white-space:nowrap}
+.nav{display:flex;flex-wrap:wrap;gap:.25rem .9rem}
+.nav a{color:var(--accent-2);text-decoration:none;font-weight:600;padding:.35rem 0;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{text-decoration:underline}
+main{padding-block:1.25rem 2rem}
+h1{margin:.2rem 0 .5rem;font-size:clamp(1.6rem,5vw,2.2rem);line-height:1.2}
+h2{margin:1.6rem 0 .6rem;font-size:clamp(1.1rem,3vw,1.35rem)}
 p,li{max-width:72ch}
-a{color:#2563eb}
-.site{margin-bottom:1.5rem}
-.site a{margin-right:.8rem;text-decoration:none}
-.site a:hover{text-decoration:underline}
-.foot{margin-top:2rem;border-top:1px solid #e5e7eb;padding-top:.8rem;color:#374151;font-size:.9rem}</style>
+.back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:.5rem;font-weight:600}
+footer{margin-top:2rem;border-top:1px solid var(--border);padding:1rem 0 2rem;color:var(--text-2);font-size:.92rem}
+.foot{display:flex;flex-direction:column;gap:.6rem}
+.foot a{min-height:44px;display:inline-flex;align-items:center}
+.foot-links{display:flex;flex-wrap:wrap;gap:.2rem .9rem;align-items:center}
+.foot-note{margin:.4rem 0 0;max-width:none}
+@media(min-width:720px){.foot{flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:flex-start}}
+</style>
 </head>
 <body>
-<p class="site"><strong>local-tools</strong> · <a href="index.html">Guida</a><a href="privacy.html">Privacy</a><a href="termini.html" aria-current="page">Termini</a><a href="cookies.html">Cookie</a></p>
-<h1>Termini d'uso</h1>
+<header class="site-header">
+  <div class="wrap topbar">
+    <a class="brand" href="index.html">local-tools</a>
+    <nav class="nav" aria-label="Sezioni">
+      <a href="index.html#come-si-usa">Come si usa</a>
+      <a href="index.html#categorie">Categorie</a>
+      <a href="index.html#tutti-i-tool">Tutti i tool</a>
+      <a href="termini.html" aria-current="page">Termini</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <p><a class="back" href="index.html">← Torna alla guida</a></p>
+  <h1>Termini d'uso</h1>
 <p>Termini d'uso del sito statico del repository local-tools (<a href="https://github.com/imerioSp/local-tools" rel="noopener">https://github.com/imerioSp/local-tools</a>).</p>
 <h2>Oggetto e uso libero</h2>
 <p>Questo sito è un sito statico informativo la cui pagina guida elenca solo link a file README su GitHub. L'accesso e la consultazione sono liberi e gratuiti: non è previsto alcun modulo, account utente, cookie proprio, analytics, tracciamento o pubblicità, e il sito non raccoglie dati personali.</p>
@@ -35,6 +65,20 @@ a{color:#2563eb}
 <h2>Legge applicabile e modifiche</h2>
 <p>I presenti termini sono disciplinati dalla legge italiana, fatti salvi eventuali diritti inderogabili previsti dalla normativa applicabile. Il titolare si riserva di modificare questi termini in qualsiasi momento, pubblicando la versione aggiornata su questa pagina.</p>
 <p>Ultimo aggiornamento: 29/12/2026.</p>
-<footer class="foot"><a href="index.html">Torna alla guida</a> · <a href="https://github.com/imerioSp/local-tools" rel="noopener">Repo GitHub</a> — Sito statico: nessun cookie, nessun tracker, nessun dato raccolto.</footer>
+</main>
+<footer>
+  <div class="wrap foot">
+    <div class="foot-links">
+      <span><strong>Lingua</strong>: <a href="index.html">it</a> · <a href="../docs/guida.en.md" lang="en" title="Guida completa in inglese">en</a></span>
+    </div>
+    <div class="foot-links">
+      <span><strong>Supporta il progetto</strong>: <a href="https://ko-fi.com/imeriosp" rel="noopener">Ko-fi</a> · <a href="https://www.paypal.me/ispagnuolo" rel="noopener">PayPal</a></span>
+    </div>
+    <div class="foot-links">
+      <a href="privacy.html">Privacy</a> · <a href="termini.html">Termini</a> · <a href="cookies.html">Cookie</a> · <a href="https://github.com/imerioSp/local-tools" rel="noopener">GitHub</a>
+    </div>
+  </div>
+  <div class="wrap"><p class="foot-note">Sito statico: nessun cookie, nessun tracker, nessun dato raccolto.</p></div>
+</footer>
 </body>
 </html>

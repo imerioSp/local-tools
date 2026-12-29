@@ -5,337 +5,375 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>local-tools</title>
 <style>
-body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:2rem;color:#1f2937;background:#f9fafb;line-height:1.5}
-h1{margin-top:0}
-h2{margin-top:2rem}
-p{max-width:72ch}
-nav{margin:.5rem 0 1.25rem}
-nav a{margin-right:1rem;color:#2563eb;font-weight:600;text-decoration:none}
-nav a:hover{text-decoration:underline}
-.box{background:#fff;border:1px solid #e5e7eb;border-left:4px solid #111827;padding:1rem 1.2rem;max-width:72ch;box-shadow:0 1px 3px rgba(0,0,0,.06);margin:1rem 0}
-.box h2{margin:.1rem 0 .6rem;font-size:1.1rem}
+:root{--bg:#F7F8FA;--surface:#FFFFFF;--surface-2:#EEF2F7;--text:#1F2937;--text-2:#5F6B7A;--accent:#0F766E;--accent-2:#155E75;--border:#D7DEE7;--focus:#B45309;--radius:14px;--sans:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,monospace;--wrap:1120px}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.55;font-size:16px}
+a{color:var(--accent-2)}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:clamp(16px,4vw,24px)}
+.site-header{position:sticky;top:0;z-index:10;background:rgba(247,248,250,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1rem;padding-block:.75rem}
+.brand{font-size:1.1rem;font-weight:700;color:var(--text);text-decoration:none;white-space:nowrap}
+.nav{display:flex;flex-wrap:wrap;gap:.25rem .9rem}
+.nav a{color:var(--accent-2);text-decoration:none;font-weight:600;padding:.35rem 0;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{text-decoration:underline}
+main{padding-block:1.25rem 2rem}
+h1{margin:.2rem 0 .5rem;font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.2}
+h2{margin:1.8rem 0 .7rem;font-size:clamp(1.2rem,3.5vw,1.6rem)}
+p,li{max-width:72ch}
+.lead{color:var(--text-2);max-width:72ch;margin:.2rem 0 0}
+.box,.note,.cat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.1rem}
+.box{border-left:4px solid var(--accent);margin:1rem 0}
+.box h2,.note h2{margin:.1rem 0 .6rem;font-size:1.1rem}
 .box ol{margin:.4rem 0 .6rem 1.2rem;padding:0}
-.box li{margin:.25rem 0}
-.cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin:1rem 0}
-.cat{background:#fff;border:1px solid #e5e7eb;padding:.8rem 1rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.box li,.cat li{margin:.3rem 0}
+.cat-grid{display:grid;grid-template-columns:1fr;gap:1rem;margin:1rem 0}
 .cat h3{margin:.1rem 0 .5rem;font-size:1rem}
 .cat ul{margin:0;padding-left:1.1rem}
-.cat li{margin:.25rem 0}
-table{border-collapse:collapse;width:100%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-th,td{border:1px solid #e5e7eb;padding:.6rem .7rem;text-align:left;vertical-align:top}
-th{background:#111827;color:#fff}
-tr:nth-child(even){background:#f3f4f6}
-code{background:#eef2ff;padding:.1rem .3rem;border-radius:.25rem;font-size:.85em}
-a{color:#2563eb}
-.note{background:#fff;border:1px solid #e5e7eb;padding:1rem 1.2rem;max-width:72ch;margin-top:1.5rem}
-.note h2{margin:.1rem 0 .5rem;font-size:1.1rem}
-
-footer{margin-top:2rem;border-top:1px solid #e5e7eb;padding-top:.8rem;color:#374151}
-.foot{display:flex;flex-wrap:wrap;gap:1.5rem;max-width:100%}
-.foot-note{font-size:.9rem;color:#6b7280;max-width:none}
+@media(min-width:720px){.cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){.cat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1rem 0}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;font-size:.95rem}
+th,td{padding:.65rem .75rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--border)}
+th{background:#111827;color:#fff;font-weight:600}
+tr:nth-child(even){background:var(--surface-2)}
+code{background:#eef2ff;padding:.1rem .35rem;border-radius:.3rem;font-size:.85em;font-family:var(--mono);word-break:break-word}
+.v{font-weight:700;white-space:nowrap;color:var(--accent)}
+@media(max-width:959px){
+  table,thead,tbody,th,td,tr{display:block;width:100%}
+  thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,1,1);white-space:nowrap;border:0}
+  tr{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:.85rem;padding:.25rem 0;overflow:hidden}
+  tr:nth-child(even){background:var(--surface)}
+  td{display:grid;grid-template-columns:minmax(7.5rem,38%) 1fr;gap:.5rem;padding:.55rem .85rem;border-bottom:1px solid var(--border);align-items:start}
+  td:last-child{border-bottom:0}
+  td::before{content:attr(data-label);font-weight:700;color:var(--text-2);font-size:.88rem}
+  td[data-label="Tool"]{font-size:1rem}
+}
+footer{margin-top:2rem;border-top:1px solid var(--border);padding:1rem 0 2rem;color:var(--text-2);font-size:.92rem}
+.foot{display:flex;flex-direction:column;gap:.6rem}
+.foot a{min-height:44px;display:inline-flex;align-items:center}
+.foot-links{display:flex;flex-wrap:wrap;gap:.2rem .9rem;align-items:center}
+.foot-note{margin:.4rem 0 0;max-width:none}
+@media(min-width:720px){.foot{flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:flex-start}}
 </style>
 </head>
 <body>
-<h1>local-tools</h1>
-<p>Raccolta di tool e strumenti locali mantenuti dagli agenti OpenBot. Ogni riga rimanda al README del tool. Guida completa: <a href="../docs/guida.it.md">italiano</a> · <a href="../docs/guida.en.md">English</a>.</p>
-<nav>
-  <a href="#come-si-usa">Come si usa</a>
-  <a href="#categorie">Categorie</a>
-  <a href="#tutti-i-tool">Tutti i tool</a>
-  <a href="#note">Note</a>
-</nav>
-
-<section class="box" id="come-si-usa">
-  <h2>Come si usa questo repo</h2>
-  <ol>
-    <li>Scegli il tool dalla tabella (voto 1-5 nella colonna <em>Voto</em>).</li>
-    <li>Copia il comando dalla colonna <em>Come si usa</em>.</li>
-    <li>Esegui il comando nel terminale.</li>
-    <li>Per i dettagli apri il README del tool (link nella prima colonna).</li>
-  </ol>
-  <p>Guida completa: <a href="../docs/guida.it.md">docs/guida.it.md</a> (italiano) · <a href="../docs/guida.en.md">docs/guida.en.md</a> (English).</p>
-</section>
-
-<section id="categorie">
-  <h2>Scegli per categoria</h2>
-  <p>Scorciatoia per bisogno: ogni tool compare in una sola categoria. Per l'elenco completo vedi la <a href="#tutti-i-tool">tabella sotto</a>.</p>
-  <div class="cat-grid">
-    <div class="cat">
-      <h3>Documenti ed ebook</h3>
-      <ul>
-        <li><a href="tools/anydoc/README.md">anydoc</a> — documenti in Markdown</li>
-        <li><a href="tools/calibre/README.md">calibre</a> — gestione e conversione ebook</li>
-        <li><a href="tools/pagebreak/README.md">pagebreak</a> — impaginazione con Pandoc</li>
-        <li><a href="tools/tools/README.md">tools (Standard Ebooks)</a> — toolset EPUB <code>se</code></li>
-        <li><a href="tools/kdp-scout/README.md">kdp-scout</a> — keyword e competitor KDP</li>
-        <li><a href="tools/epub_to_audiobook/README.md">epub_to_audiobook</a> — da EPUB ad audiolibro</li>
-        <li><a href="tools/piper1-gpl/README.md">piper1-gpl</a> — sintesi vocale locale</li>
-      </ul>
-    </div>
-    <div class="cat">
-      <h3>Web e SEO</h3>
-      <ul>
-        <li><a href="tools/jev-seo/README.md">jev-seo</a> — audit SEO multi-formato</li>
-        <li><a href="tools/geo-optimizer-skill/README.md">geo-optimizer-skill</a> — audit GEO/AEO</li>
-        <li><a href="tools/linkinator/README.md">linkinator</a> — controllo link rotti</li>
-        <li><a href="tools/google-maps-scraper/README.md">google-maps-scraper</a> — dati attività locali</li>
-        <li><a href="tools/design-extract/README.md">design-extract</a> — estrazione design system</li>
-      </ul>
-    </div>
-    <div class="cat">
-      <h3>MCP e sviluppo</h3>
-      <ul>
-        <li><a href="tools/italia-mcp-servers/README.md">italia-mcp-servers</a> — catalogo MCP italiani</li>
-        <li><a href="tools/awesome-mcp-servers/README.md">awesome-mcp-servers</a> — catalogo server MCP</li>
-        <li><a href="tools/gov-it-legal-mcp/README.md">gov-it-legal-mcp</a> — leggi e giurisprudenza IT</li>
-        <li><a href="tools/python-sdk/README.md">python-sdk</a> — SDK Python per MCP</li>
-        <li><a href="tools/servers/README.md">servers</a> — server MCP di riferimento</li>
-        <li><a href="tools/mcp-doctor/README.md">mcp-doctor</a> — diagnosi configurazioni MCP</li>
-      </ul>
-    </div>
-    <div class="cat">
-      <h3>AI e contesto</h3>
-      <ul>
-        <li><a href="tools/headroom/README.md">headroom</a> — comprime output per LLM</li>
-        <li><a href="tools/rtk/README.md">rtk</a> — riduce output comandi CLI</li>
-        <li><a href="tools/context-mode/README.md">context-mode</a> — gestisce output grande</li>
-        <li><a href="tools/awesome-free-llm-apis/README.md">awesome-free-llm-apis</a> — catalogo LLM gratuiti</li>
-        <li><a href="tools/paroleitaliane/README.md">paroleitaliane</a> — dizionario italiano (API)</li>
-      </ul>
-    </div>
-    <div class="cat">
-      <h3>Qualità e audit</h3>
-      <ul>
-        <li><a href="tools/renderlint/README.md">renderlint</a> — verifica render e regressioni</li>
-        <li><a href="tools/bullpen/README.md">bullpen</a> — confronto multi-modello</li>
-      </ul>
-    </div>
+<header class="site-header">
+  <div class="wrap topbar">
+    <a class="brand" href="index.html">local-tools</a>
+    <nav class="nav" aria-label="Sezioni">
+      <a href="#come-si-usa">Come si usa</a>
+      <a href="#categorie">Categorie</a>
+      <a href="#tutti-i-tool">Tutti i tool</a>
+      <a href="#note">Note</a>
+    </nav>
   </div>
-</section>
+</header>
+<main class="wrap">
+  <h1>local-tools</h1>
+  <p class="lead">Raccolta di tool e strumenti locali mantenuti dagli agenti OpenBot. Ogni riga rimanda al README del tool. Guida completa: <a href="../docs/guida.it.md">italiano</a> · <a href="../docs/guida.en.md">English</a>.</p>
 
-<h2 id="tutti-i-tool">Tutti i tool</h2>
+  <section class="box" id="come-si-usa">
+    <h2>Come si usa questo repo</h2>
+    <ol>
+      <li>Scegli il tool dalla tabella (voto 1-5 nella colonna <em>Voto</em>).</li>
+      <li>Copia il comando dalla colonna <em>Come si usa</em>.</li>
+      <li>Esegui il comando nel terminale.</li>
+      <li>Per i dettagli apri il README del tool (link nella prima colonna).</li>
+    </ol>
+    <p>Guida completa: <a href="../docs/guida.it.md">docs/guida.it.md</a> (italiano) · <a href="../docs/guida.en.md">docs/guida.en.md</a> (English).</p>
+  </section>
+
+  <section id="categorie">
+    <h2>Scegli per categoria</h2>
+    <p>Scorciatoia per bisogno: ogni tool compare in una sola categoria. Per l'elenco completo vedi la <a href="#tutti-i-tool">tabella sotto</a>.</p>
+    <div class="cat-grid">
+      <div class="cat">
+        <h3>Documenti ed ebook</h3>
+        <ul>
+          <li><a href="tools/anydoc/README.md">anydoc</a> — documenti in Markdown</li>
+          <li><a href="tools/calibre/README.md">calibre</a> — gestione e conversione ebook</li>
+          <li><a href="tools/pagebreak/README.md">pagebreak</a> — impaginazione con Pandoc</li>
+          <li><a href="tools/tools/README.md">tools (Standard Ebooks)</a> — toolset EPUB <code>se</code></li>
+          <li><a href="tools/kdp-scout/README.md">kdp-scout</a> — keyword e competitor KDP</li>
+          <li><a href="tools/epub_to_audiobook/README.md">epub_to_audiobook</a> — da EPUB ad audiolibro</li>
+          <li><a href="tools/piper1-gpl/README.md">piper1-gpl</a> — sintesi vocale locale</li>
+        </ul>
+      </div>
+      <div class="cat">
+        <h3>Web e SEO</h3>
+        <ul>
+          <li><a href="tools/jev-seo/README.md">jev-seo</a> — audit SEO multi-formato</li>
+          <li><a href="tools/geo-optimizer-skill/README.md">geo-optimizer-skill</a> — audit GEO/AEO</li>
+          <li><a href="tools/linkinator/README.md">linkinator</a> — controllo link rotti</li>
+          <li><a href="tools/google-maps-scraper/README.md">google-maps-scraper</a> — dati attività locali</li>
+          <li><a href="tools/design-extract/README.md">design-extract</a> — estrazione design system</li>
+        </ul>
+      </div>
+      <div class="cat">
+        <h3>MCP e sviluppo</h3>
+        <ul>
+          <li><a href="tools/italia-mcp-servers/README.md">italia-mcp-servers</a> — catalogo MCP italiani</li>
+          <li><a href="tools/awesome-mcp-servers/README.md">awesome-mcp-servers</a> — catalogo server MCP</li>
+          <li><a href="tools/gov-it-legal-mcp/README.md">gov-it-legal-mcp</a> — leggi e giurisprudenza IT</li>
+          <li><a href="tools/python-sdk/README.md">python-sdk</a> — SDK Python per MCP</li>
+          <li><a href="tools/servers/README.md">servers</a> — server MCP di riferimento</li>
+          <li><a href="tools/mcp-doctor/README.md">mcp-doctor</a> — diagnosi configurazioni MCP</li>
+        </ul>
+      </div>
+      <div class="cat">
+        <h3>AI e contesto</h3>
+        <ul>
+          <li><a href="tools/headroom/README.md">headroom</a> — comprime output per LLM</li>
+          <li><a href="tools/rtk/README.md">rtk</a> — riduce output comandi CLI</li>
+          <li><a href="tools/context-mode/README.md">context-mode</a> — gestisce output grande</li>
+          <li><a href="tools/awesome-free-llm-apis/README.md">awesome-free-llm-apis</a> — catalogo LLM gratuiti</li>
+          <li><a href="tools/paroleitaliane/README.md">paroleitaliane</a> — dizionario italiano (API)</li>
+        </ul>
+      </div>
+      <div class="cat">
+        <h3>Qualità e audit</h3>
+        <ul>
+          <li><a href="tools/renderlint/README.md">renderlint</a> — verifica render e regressioni</li>
+          <li><a href="tools/bullpen/README.md">bullpen</a> — confronto multi-modello</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <h2 id="tutti-i-tool">Tutti i tool</h2>
+  <div class="table-wrap">
 <table>
 <thead><tr><th>Tool</th><th>Cosa fa</th><th>Voto</th><th>Come si usa</th><th>Quando usarlo</th><th>Benefici</th></tr></thead>
 <tbody>
 <tr>
-<td><a href="tools/anydoc/README.md">anydoc</a></td>
-<td>Office/EPUB/PDF → Markdown</td>
-<td>4/5</td>
-<td><code>`/data/.local/bin/anydoc-py`</code></td>
-<td>Convertire documenti in Markdown</td>
-<td>Testi pronti da pubblicare</td>
+<td data-label="Tool"><a href="tools/anydoc/README.md">anydoc</a></td>
+<td data-label="Cosa fa">Office/EPUB/PDF → Markdown</td>
+<td data-label="Voto" class="v">4/5</td>
+<td data-label="Come si usa"><code>`/data/.local/bin/anydoc-py`</code></td>
+<td data-label="Quando usarlo">Convertire documenti in Markdown</td>
+<td data-label="Benefici">Testi pronti da pubblicare</td>
 </tr>
 <tr>
-<td><a href="tools/headroom/README.md">headroom</a></td>
-<td>Comprime output tool/log/RAG per LLM</td>
-<td>4/5</td>
-<td><code>`/data/.local/bin/headroom`</code></td>
-<td>Sessioni lunghe con molto output</td>
-<td>Risparmia token e contesto</td>
+<td data-label="Tool"><a href="tools/headroom/README.md">headroom</a></td>
+<td data-label="Cosa fa">Comprime output tool/log/RAG per LLM</td>
+<td data-label="Voto" class="v">4/5</td>
+<td data-label="Come si usa"><code>`/data/.local/bin/headroom`</code></td>
+<td data-label="Quando usarlo">Sessioni lunghe con molto output</td>
+<td data-label="Benefici">Risparmia token e contesto</td>
 </tr>
 <tr>
-<td><a href="tools/italia-mcp-servers/README.md">italia-mcp-servers</a></td>
-<td>Catalogo MCP italiani</td>
-<td>5/5</td>
-<td><code>Consultazione (nessuna installazione)</code></td>
-<td>Trovare MCP italiani</td>
-<td>Riferimento servizi PA</td>
+<td data-label="Tool"><a href="tools/italia-mcp-servers/README.md">italia-mcp-servers</a></td>
+<td data-label="Cosa fa">Catalogo MCP italiani</td>
+<td data-label="Voto" class="v">5/5</td>
+<td data-label="Come si usa"><code>Consultazione (nessuna installazione)</code></td>
+<td data-label="Quando usarlo">Trovare MCP italiani</td>
+<td data-label="Benefici">Riferimento servizi PA</td>
 </tr>
 <tr>
-<td><a href="tools/kdp-scout/README.md">kdp-scout</a></td>
-<td>Keyword e competitor KDP</td>
-<td>5/5</td>
-<td><code>`/data/tools/venvs/kdp-scout`</code></td>
-<td>Pubblicare ebook su Amazon KDP</td>
-<td>Ricerca keyword mirata</td>
+<td data-label="Tool"><a href="tools/kdp-scout/README.md">kdp-scout</a></td>
+<td data-label="Cosa fa">Keyword e competitor KDP</td>
+<td data-label="Voto" class="v">5/5</td>
+<td data-label="Come si usa"><code>`/data/tools/venvs/kdp-scout`</code></td>
+<td data-label="Quando usarlo">Pubblicare ebook su Amazon KDP</td>
+<td data-label="Benefici">Ricerca keyword mirata</td>
 </tr>
 <tr>
-<td><a href="tools/calibre/README.md">calibre</a></td>
-<td>Gestione e conversione ebook</td>
-<td>5/5</td>
-<td><code>`/data/tools`</code></td>
-<td>Lavorare con ebook</td>
-<td>Conversione formati libro</td>
+<td data-label="Tool"><a href="tools/calibre/README.md">calibre</a></td>
+<td data-label="Cosa fa">Gestione e conversione ebook</td>
+<td data-label="Voto" class="v">5/5</td>
+<td data-label="Come si usa"><code>`/data/tools`</code></td>
+<td data-label="Quando usarlo">Lavorare con ebook</td>
+<td data-label="Benefici">Conversione formati libro</td>
 </tr>
 <tr>
-<td><a href="tools/awesome-mcp-servers/README.md">awesome-mcp-servers</a></td>
-<td>Catalogo server MCP</td>
-<td>4/5</td>
-<td><code>Consultazione (nessuna installazione)</code></td>
-<td>Scoprire server MCP</td>
-<td>Elenco curato MCP</td>
+<td data-label="Tool"><a href="tools/awesome-mcp-servers/README.md">awesome-mcp-servers</a></td>
+<td data-label="Cosa fa">Catalogo server MCP</td>
+<td data-label="Voto" class="v">4/5</td>
+<td data-label="Come si usa"><code>Consultazione (nessuna installazione)</code></td>
+<td data-label="Quando usarlo">Scoprire server MCP</td>
+<td data-label="Benefici">Elenco curato MCP</td>
 </tr>
 <tr>
-<td><a href="tools/gov-it-legal-mcp/README.md">gov-it-legal-mcp</a></td>
-<td>Legislazione italiana e giurisprudenza</td>
-<td>5/5</td>
-<td><code>`/data/OpenBot/Shared/gov-it-legal-mcp-fork`</code></td>
-<td>Consultare leggi italiane</td>
-<td>Norme e giurisprudenza IT</td>
+<td data-label="Tool"><a href="tools/gov-it-legal-mcp/README.md">gov-it-legal-mcp</a></td>
+<td data-label="Cosa fa">Legislazione italiana e giurisprudenza</td>
+<td data-label="Voto" class="v">5/5</td>
+<td data-label="Come si usa"><code>`/data/OpenBot/Shared/gov-it-legal-mcp-fork`</code></td>
+<td data-label="Quando usarlo">Consultare leggi italiane</td>
+<td data-label="Benefici">Norme e giurisprudenza IT</td>
 </tr>
 <tr>
-<td><a href="tools/tools/README.md">tools (Standard Ebooks)</a></td>
-<td>Toolset EPUB `se` CLI</td>
-<td>4/5</td>
-<td><code>`/data/.local/bin/se`</code></td>
-<td>Creare EPUB professionali</td>
-<td>Standard Ebooks</td>
+<td data-label="Tool"><a href="tools/tools/README.md">tools (Standard Ebooks)</a></td>
+<td data-label="Cosa fa">Toolset EPUB `se` CLI</td>
+<td data-label="Voto" class="v">4/5</td>
+<td data-label="Come si usa"><code>`/data/.local/bin/se`</code></td>
+<td data-label="Quando usarlo">Creare EPUB professionali</td>
+<td data-label="Benefici">Standard Ebooks</td>
 </tr>
 <tr>
-<td><a href="tools/piper1-gpl/README.md">piper1-gpl</a></td>
-<td>TTS locale veloce</td>
-<td>5/5</td>
-<td><code>`/data/.local/bin` (piper-it)</code></td>
-<td>Sintesi vocale locale</td>
-<td>Audio da testo senza cloud</td>
+<td data-label="Tool"><a href="tools/piper1-gpl/README.md">piper1-gpl</a></td>
+<td data-label="Cosa fa">TTS locale veloce</td>
+<td data-label="Voto" class="v">5/5</td>
+<td data-label="Come si usa"><code>`/data/.local/bin` (piper-it)</code></td>
+<td data-label="Quando usarlo">Sintesi vocale locale</td>
+<td data-label="Benefici">Audio da testo senza cloud</td>
 </tr>
 <tr>
-<td><a href="tools/python-sdk/README.md">python-sdk (MCP)</a></td>
-<td>SDK Python per server/client MCP</td>
-<td>5/5</td>
-<td><code>`/data/tools/venvs/mcp-sdk`</code></td>
-<td>Sviluppare server MCP</td>
-<td>Standard ufficiale MCP</td>
+<td data-label="Tool"><a href="tools/python-sdk/README.md">python-sdk (MCP)</a></td>
+<td data-label="Cosa fa">SDK Python per server/client MCP</td>
+<td data-label="Voto" class="v">5/5</td>
+<td data-label="Come si usa"><code>`/data/tools/venvs/mcp-sdk`</code></td>
+<td data-label="Quando usarlo">Sviluppare server MCP</td>
+<td data-label="Benefici">Standard ufficiale MCP</td>
 </tr>
 <tr>
-<td><a href="tools/servers/README.md">servers (MCP reference)</a></td>
-<td>Raccolta server MCP di riferimento</td>
-<td>4/5</td>
-<td><code>Consultazione (nessuna installazione)</code></td>
-<td>Esempi per scrivere MCP</td>
-<td>Esempi di server MCP</td>
+<td data-label="Tool"><a href="tools/servers/README.md">servers (MCP reference)</a></td>
+<td data-label="Cosa fa">Raccolta server MCP di riferimento</td>
+<td data-label="Voto" class="v">4/5</td>
+<td data-label="Come si usa"><code>Consultazione (nessuna installazione)</code></td>
+<td data-label="Quando usarlo">Esempi per scrivere MCP</td>
+<td data-label="Benefici">Esempi di server MCP</td>
 </tr>
 <tr>
-<td><a href="tools/pagebreak/README.md">pagebreak</a></td>
-<td>Filtro Lua Pandoc per interruzioni pagina</td>
-<td>4/5</td>
-<td><code>`/data/.local/bin/pandoc`, `/data/tools/pagebreak/pagebreak.lua`</code></td>
-<td>Impaginare ebook/PDF con Pandoc</td>
-<td>Impaginazione documenti</td>
+<td data-label="Tool"><a href="tools/pagebreak/README.md">pagebreak</a></td>
+<td data-label="Cosa fa">Filtro Lua Pandoc per interruzioni pagina</td>
+<td data-label="Voto" class="v">4/5</td>
+<td data-label="Come si usa"><code>`/data/.local/bin/pandoc`, `/data/tools/pagebreak/pagebreak.lua`</code></td>
+<td data-label="Quando usarlo">Impaginare ebook/PDF con Pandoc</td>
+<td data-label="Benefici">Impaginazione documenti</td>
 </tr>
 <tr>
-<td><a href="tools/mcp-doctor/README.md">mcp-doctor</a></td>
-<td>Diagnosi e riparazione server MCP</td>
-<td>4/5</td>
-<td><code>`/data/.local/bin/mcp-doctor`</code></td>
-<td>Controllare/fix configurazioni MCP</td>
-<td>Checkup MCP</td>
+<td data-label="Tool"><a href="tools/mcp-doctor/README.md">mcp-doctor</a></td>
+<td data-label="Cosa fa">Diagnosi e riparazione server MCP</td>
+<td data-label="Voto" class="v">4/5</td>
+<td data-label="Come si usa"><code>`/data/.local/bin/mcp-doctor`</code></td>
+<td data-label="Quando usarlo">Controllare/fix configurazioni MCP</td>
+<td data-label="Benefici">Checkup MCP</td>
 </tr>
 <tr>
-<td><a href="tools/awesome-free-llm-apis/README.md">awesome-free-llm-apis</a></td>
-<td>Catalogo free tier LLM</td>
-<td>4/5</td>
-<td><code>Consultazione (nessuna installazione)</code></td>
-<td>Trovare LLM gratuiti</td>
-<td>Elenco provider free LLM</td>
+<td data-label="Tool"><a href="tools/awesome-free-llm-apis/README.md">awesome-free-llm-apis</a></td>
+<td data-label="Cosa fa">Catalogo free tier LLM</td>
+<td data-label="Voto" class="v">4/5</td>
+<td data-label="Come si usa"><code>Consultazione (nessuna installazione)</code></td>
+<td data-label="Quando usarlo">Trovare LLM gratuiti</td>
+<td data-label="Benefici">Elenco provider free LLM</td>
 </tr>
 <tr>
-<td><a href="tools/geo-optimizer-skill/README.md">geo-optimizer-skill</a></td>
-<td>Audit GEO/AEO (score 0-100)</td>
-<td>5/5</td>
-<td><code>`/data/.local/bin/geo`</code></td>
-<td>Valutare visibilità siti su AI</td>
-<td>Fix prioritizzati SEO/GEO</td>
+<td data-label="Tool"><a href="tools/geo-optimizer-skill/README.md">geo-optimizer-skill</a></td>
+<td data-label="Cosa fa">Audit GEO/AEO (score 0-100)</td>
+<td data-label="Voto" class="v">5/5</td>
+<td data-label="Come si usa"><code>`/data/.local/bin/geo`</code></td>
+<td data-label="Quando usarlo">Valutare visibilità siti su AI</td>
+<td data-label="Benefici">Fix prioritizzati SEO/GEO</td>
 </tr>
 <tr>
-<td><a href="tools/bullpen/README.md">bullpen</a></td>
-<td>Markdown → HTML/EPUB/PDF/MOBI</td>
-<td>4/5</td>
-<td><code>Template per libro (copiare, non installare)</code></td>
-<td>Produrre libri da Markdown</td>
-<td>Conversione e verifica ebook</td>
+<td data-label="Tool"><a href="tools/bullpen/README.md">bullpen</a></td>
+<td data-label="Cosa fa">Markdown → HTML/EPUB/PDF/MOBI</td>
+<td data-label="Voto" class="v">4/5</td>
+<td data-label="Come si usa"><code>Template per libro (copiare, non installare)</code></td>
+<td data-label="Quando usarlo">Produrre libri da Markdown</td>
+<td data-label="Benefici">Conversione e verifica ebook</td>
 </tr>
 <tr>
-<td><a href="tools/jev-seo/README.md">jev-seo</a></td>
-<td>Audit SEO 52 regole, report PDF/XLSX/MD</td>
-<td>4/5</td>
-<td><code>`/data/.local/bin/jevseo`</code></td>
-<td>Audit SEO di siti web</td>
-<td>Report SEO multi-formato</td>
+<td data-label="Tool"><a href="tools/jev-seo/README.md">jev-seo</a></td>
+<td data-label="Cosa fa">Audit SEO 52 regole, report PDF/XLSX/MD</td>
+<td data-label="Voto" class="v">4/5</td>
+<td data-label="Come si usa"><code>`/data/.local/bin/jevseo`</code></td>
+<td data-label="Quando usarlo">Audit SEO di siti web</td>
+<td data-label="Benefici">Report SEO multi-formato</td>
 </tr>
 <tr>
-<td><a href="tools/linkinator/README.md">linkinator</a></td>
-<td>Checker link rotti HTML/URL</td>
-<td>5/5</td>
-<td><code>`/data/.local/bin/linkinator`</code></td>
-<td>Controllare link in siti/documentazione</td>
-<td>QA e CI sui link</td>
+<td data-label="Tool"><a href="tools/linkinator/README.md">linkinator</a></td>
+<td data-label="Cosa fa">Checker link rotti HTML/URL</td>
+<td data-label="Voto" class="v">5/5</td>
+<td data-label="Come si usa"><code>`/data/.local/bin/linkinator`</code></td>
+<td data-label="Quando usarlo">Controllare link in siti/documentazione</td>
+<td data-label="Benefici">QA e CI sui link</td>
 </tr>
 <tr>
-<td><a href="tools/google-maps-scraper/README.md">google-maps-scraper</a></td>
-<td>Scraper Google Maps (CLI/REST/MCP)</td>
-<td>5/5</td>
-<td><code>`/data/.local/bin/google-maps-scraper`</code></td>
-<td>Ricerche di mercato locali</td>
-<td>Dati attività locali da Maps</td>
+<td data-label="Tool"><a href="tools/google-maps-scraper/README.md">google-maps-scraper</a></td>
+<td data-label="Cosa fa">Scraper Google Maps (CLI/REST/MCP)</td>
+<td data-label="Voto" class="v">5/5</td>
+<td data-label="Come si usa"><code>`/data/.local/bin/google-maps-scraper`</code></td>
+<td data-label="Quando usarlo">Ricerche di mercato locali</td>
+<td data-label="Benefici">Dati attività locali da Maps</td>
 </tr>
 <tr>
-<td><a href="tools/design-extract/README.md">design-extract</a></td>
-<td>Estrae design system (token, colori, componenti)</td>
-<td>5/5</td>
-<td><code>`/data/.local/bin/designlang`</code></td>
-<td>Analizzare design di pagine web</td>
-<td>Token CSS/FIGMA/Tailwind</td>
+<td data-label="Tool"><a href="tools/design-extract/README.md">design-extract</a></td>
+<td data-label="Cosa fa">Estrae design system (token, colori, componenti)</td>
+<td data-label="Voto" class="v">5/5</td>
+<td data-label="Come si usa"><code>`/data/.local/bin/designlang`</code></td>
+<td data-label="Quando usarlo">Analizzare design di pagine web</td>
+<td data-label="Benefici">Token CSS/FIGMA/Tailwind</td>
 </tr>
 <tr>
-<td><a href="tools/renderlint/README.md">renderlint</a></td>
-<td>Lint UI renderizzata (contrasto, overflow, a11y)</td>
-<td>4/5</td>
-<td><code>`/data/.local/bin/renderlint`</code></td>
-<td>Verificare interfacce utente prima della consegna</td>
-<td>Fix suggeriti e screenshot</td>
+<td data-label="Tool"><a href="tools/renderlint/README.md">renderlint</a></td>
+<td data-label="Cosa fa">Lint UI renderizzata (contrasto, overflow, a11y)</td>
+<td data-label="Voto" class="v">4/5</td>
+<td data-label="Come si usa"><code>`/data/.local/bin/renderlint`</code></td>
+<td data-label="Quando usarlo">Verificare interfacce utente prima della consegna</td>
+<td data-label="Benefici">Fix suggeriti e screenshot</td>
 </tr>
 <tr>
-<td><a href="tools/epub_to_audiobook/README.md">epub_to_audiobook</a></td>
-<td>EPUB → audio/M4B (Edge/Piper/Azure/OpenAI/Gemini)</td>
-<td>4/5</td>
-<td><code>`epub-to-audiobook --doctor / --preview`</code></td>
-<td>Produrre audiolibri da EPUB</td>
-<td>Provider gratuiti inclusi</td>
+<td data-label="Tool"><a href="tools/epub_to_audiobook/README.md">epub_to_audiobook</a></td>
+<td data-label="Cosa fa">EPUB → audio/M4B (Edge/Piper/Azure/OpenAI/Gemini)</td>
+<td data-label="Voto" class="v">4/5</td>
+<td data-label="Come si usa"><code>`epub-to-audiobook --doctor / --preview`</code></td>
+<td data-label="Quando usarlo">Produrre audiolibri da EPUB</td>
+<td data-label="Benefici">Provider gratuiti inclusi</td>
 </tr>
 <tr>
-<td><a href="tools/rtk/README.md">rtk</a></td>
-<td>Proxy accorcia output comandi per l&#x27;agente</td>
-<td>5/5</td>
-<td><code>`/data/.local/bin/rtk`</code></td>
-<td>Sessioni lunghe con output voluminosi</td>
-<td>Risparmia token (fino al ~72%)</td>
+<td data-label="Tool"><a href="tools/rtk/README.md">rtk</a></td>
+<td data-label="Cosa fa">Proxy accorcia output comandi per l&#x27;agente</td>
+<td data-label="Voto" class="v">5/5</td>
+<td data-label="Come si usa"><code>`/data/.local/bin/rtk`</code></td>
+<td data-label="Quando usarlo">Sessioni lunghe con output voluminosi</td>
+<td data-label="Benefici">Risparmia token (fino al ~72%)</td>
 </tr>
 <tr>
-<td><a href="tools/context-mode/README.md">context-mode</a></td>
-<td>Tiene output grande fuori dal contesto</td>
-<td>5/5</td>
-<td><code>`setup --agents opencode`</code></td>
-<td>Sessioni lunghe con molti turni</td>
-<td>Zero telemetria, riduce contesto</td>
+<td data-label="Tool"><a href="tools/context-mode/README.md">context-mode</a></td>
+<td data-label="Cosa fa">Tiene output grande fuori dal contesto</td>
+<td data-label="Voto" class="v">5/5</td>
+<td data-label="Come si usa"><code>`setup --agents opencode`</code></td>
+<td data-label="Quando usarlo">Sessioni lunghe con molti turni</td>
+<td data-label="Benefici">Zero telemetria, riduce contesto</td>
 </tr>
 <tr>
-<td><a href="tools/paroleitaliane/README.md">paroleitaliane</a></td>
-<td>Liste parole italiane (1000 comuni, 280k, 660k, cognomi)</td>
-<td>3/5</td>
-<td><code>`/data/OpenBot/Shared/risorse-lingua/`</code></td>
-<td>Keyword, vocabolario, filtri testi</td>
-<td>Risorsa linguistica italiana</td>
+<td data-label="Tool"><a href="tools/paroleitaliane/README.md">paroleitaliane</a></td>
+<td data-label="Cosa fa">Liste parole italiane (1000 comuni, 280k, 660k, cognomi)</td>
+<td data-label="Voto" class="v">3/5</td>
+<td data-label="Come si usa"><code>`/data/OpenBot/Shared/risorse-lingua/`</code></td>
+<td data-label="Quando usarlo">Keyword, vocabolario, filtri testi</td>
+<td data-label="Benefici">Risorsa linguistica italiana</td>
 </tr>
 </tbody>
 </table>
+  </div>
 
-<section class="note" id="note">
-  <h2>Note operative</h2>
-  <ul>
-    <li>Percorsi base: <code>/data/.local/bin</code>, <code>/data/tools</code>, <code>/data/OpenBot/Shared</code>.</li>
-    <li>Nessuna spesa, nessun deploy: tool locali.</li>
-    <li>Schede per tool: <code>tools/&lt;nome&gt;/README.md</code> (e varianti <code>.it.md</code> / <code>.en.md</code> dove presenti).</li>
-  </ul>
-</section>
+  <section class="note" id="note">
+    <h2>Note operative</h2>
+    <ul>
+      <li>Percorsi base: <code>/data/.local/bin</code>, <code>/data/tools</code>, <code>/data/OpenBot/Shared</code>.</li>
+      <li>Nessuna spesa, nessun deploy: tool locali.</li>
+      <li>Schede per tool: <code>tools/&lt;nome&gt;/README.md</code> (e varianti <code>.it.md</code> / <code>.en.md</code> dove presenti).</li>
+    </ul>
+  </section>
+</main>
 
 <footer>
-  <div class="foot">
-    <span class="lang"><strong>Lingua</strong>: <a href="index.html" aria-current="page">it</a> · <a href="../docs/guida.en.md" lang="en" title="Guida completa in inglese">en</a></span>
-    <span><strong>Supporta il progetto</strong>: <a href="https://ko-fi.com/imeriosp" rel="noopener">Ko-fi</a> · <a href="https://www.paypal.me/ispagnuolo" rel="noopener">PayPal</a></span>
-    <span><a href="privacy.html">Privacy</a> · <a href="termini.html">Termini</a> · <a href="cookies.html">Cookie</a></span>
+  <div class="wrap foot">
+    <div class="foot-links">
+      <span><strong>Lingua</strong>: <a href="index.html" aria-current="page">it</a> · <a href="../docs/guida.en.md" lang="en" title="Guida completa in inglese">en</a></span>
+    </div>
+    <div class="foot-links">
+      <span><strong>Supporta il progetto</strong>: <a href="https://ko-fi.com/imeriosp" rel="noopener">Ko-fi</a> · <a href="https://www.paypal.me/ispagnuolo" rel="noopener">PayPal</a></span>
+    </div>
+    <div class="foot-links">
+      <a href="privacy.html">Privacy</a> · <a href="termini.html">Termini</a> · <a href="cookies.html">Cookie</a> · <a href="https://github.com/imerioSp/local-tools" rel="noopener">GitHub</a>
+    </div>
   </div>
-  <p class="foot-note">Sito statico: nessun cookie, nessun tracker, nessun dato raccolto. <a href="https://github.com/imerioSp/local-tools" rel="noopener">Repo GitHub</a>.</p>
+  <div class="wrap"><p class="foot-note">Sito statico: nessun cookie, nessun tracker, nessun dato raccolto.</p></div>
 </footer>
 </body>
 </html>
