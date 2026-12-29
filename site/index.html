@@ -5,20 +5,111 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>local-tools</title>
 <style>
-body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:2rem;color:#1f2937;background:#f9fafb}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:2rem;color:#1f2937;background:#f9fafb;line-height:1.5}
 h1{margin-top:0}
+h2{margin-top:2rem}
 p{max-width:72ch}
+nav{margin:.5rem 0 1.25rem}
+nav a{margin-right:1rem;color:#2563eb;font-weight:600;text-decoration:none}
+nav a:hover{text-decoration:underline}
+.box{background:#fff;border:1px solid #e5e7eb;border-left:4px solid #111827;padding:1rem 1.2rem;max-width:72ch;box-shadow:0 1px 3px rgba(0,0,0,.06);margin:1rem 0}
+.box h2{margin:.1rem 0 .6rem;font-size:1.1rem}
+.box ol{margin:.4rem 0 .6rem 1.2rem;padding:0}
+.box li{margin:.25rem 0}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin:1rem 0}
+.cat{background:#fff;border:1px solid #e5e7eb;padding:.8rem 1rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.cat h3{margin:.1rem 0 .5rem;font-size:1rem}
+.cat ul{margin:0;padding-left:1.1rem}
+.cat li{margin:.25rem 0}
 table{border-collapse:collapse;width:100%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 th,td{border:1px solid #e5e7eb;padding:.6rem .7rem;text-align:left;vertical-align:top}
 th{background:#111827;color:#fff}
 tr:nth-child(even){background:#f3f4f6}
 code{background:#eef2ff;padding:.1rem .3rem;border-radius:.25rem;font-size:.85em}
 a{color:#2563eb}
+.note{background:#fff;border:1px solid #e5e7eb;padding:1rem 1.2rem;max-width:72ch;margin-top:1.5rem}
+.note h2{margin:.1rem 0 .5rem;font-size:1.1rem}
 </style>
 </head>
 <body>
 <h1>local-tools</h1>
-<p>Raccolta di tool e strumenti locali mantenuti dagli agenti OpenBot. Ogni riga rimanda al README del tool.</p>
+<p>Raccolta di tool e strumenti locali mantenuti dagli agenti OpenBot. Ogni riga rimanda al README del tool. Guida completa: <a href="../docs/guida.it.md">italiano</a> · <a href="../docs/guida.en.md">English</a>.</p>
+<nav>
+  <a href="#come-si-usa">Come si usa</a>
+  <a href="#categorie">Categorie</a>
+  <a href="#tutti-i-tool">Tutti i tool</a>
+  <a href="#note">Note</a>
+</nav>
+
+<section class="box" id="come-si-usa">
+  <h2>Come si usa questo repo</h2>
+  <ol>
+    <li>Scegli il tool dalla tabella (voto 1-5 nella colonna <em>Voto</em>).</li>
+    <li>Copia il comando dalla colonna <em>Come si usa</em>.</li>
+    <li>Esegui il comando nel terminale.</li>
+    <li>Per i dettagli apri il README del tool (link nella prima colonna).</li>
+  </ol>
+  <p>Guida completa: <a href="../docs/guida.it.md">docs/guida.it.md</a> (italiano) · <a href="../docs/guida.en.md">docs/guida.en.md</a> (English).</p>
+</section>
+
+<section id="categorie">
+  <h2>Scegli per categoria</h2>
+  <p>Scorciatoia per bisogno: ogni tool compare in una sola categoria. Per l'elenco completo vedi la <a href="#tutti-i-tool">tabella sotto</a>.</p>
+  <div class="cat-grid">
+    <div class="cat">
+      <h3>Documenti ed ebook</h3>
+      <ul>
+        <li><a href="tools/anydoc/README.md">anydoc</a> — documenti in Markdown</li>
+        <li><a href="tools/calibre/README.md">calibre</a> — gestione e conversione ebook</li>
+        <li><a href="tools/pagebreak/README.md">pagebreak</a> — impaginazione con Pandoc</li>
+        <li><a href="tools/tools/README.md">tools (Standard Ebooks)</a> — toolset EPUB <code>se</code></li>
+        <li><a href="tools/kdp-scout/README.md">kdp-scout</a> — keyword e competitor KDP</li>
+        <li><a href="tools/epub_to_audiobook/README.md">epub_to_audiobook</a> — da EPUB ad audiolibro</li>
+        <li><a href="tools/piper1-gpl/README.md">piper1-gpl</a> — sintesi vocale locale</li>
+      </ul>
+    </div>
+    <div class="cat">
+      <h3>Web e SEO</h3>
+      <ul>
+        <li><a href="tools/jev-seo/README.md">jev-seo</a> — audit SEO multi-formato</li>
+        <li><a href="tools/geo-optimizer-skill/README.md">geo-optimizer-skill</a> — audit GEO/AEO</li>
+        <li><a href="tools/linkinator/README.md">linkinator</a> — controllo link rotti</li>
+        <li><a href="tools/google-maps-scraper/README.md">google-maps-scraper</a> — dati attività locali</li>
+        <li><a href="tools/design-extract/README.md">design-extract</a> — estrazione design system</li>
+      </ul>
+    </div>
+    <div class="cat">
+      <h3>MCP e sviluppo</h3>
+      <ul>
+        <li><a href="tools/italia-mcp-servers/README.md">italia-mcp-servers</a> — catalogo MCP italiani</li>
+        <li><a href="tools/awesome-mcp-servers/README.md">awesome-mcp-servers</a> — catalogo server MCP</li>
+        <li><a href="tools/gov-it-legal-mcp/README.md">gov-it-legal-mcp</a> — leggi e giurisprudenza IT</li>
+        <li><a href="tools/python-sdk/README.md">python-sdk</a> — SDK Python per MCP</li>
+        <li><a href="tools/servers/README.md">servers</a> — server MCP di riferimento</li>
+        <li><a href="tools/mcp-doctor/README.md">mcp-doctor</a> — diagnosi configurazioni MCP</li>
+      </ul>
+    </div>
+    <div class="cat">
+      <h3>AI e contesto</h3>
+      <ul>
+        <li><a href="tools/headroom/README.md">headroom</a> — comprime output per LLM</li>
+        <li><a href="tools/rtk/README.md">rtk</a> — riduce output comandi CLI</li>
+        <li><a href="tools/context-mode/README.md">context-mode</a> — gestisce output grande</li>
+        <li><a href="tools/awesome-free-llm-apis/README.md">awesome-free-llm-apis</a> — catalogo LLM gratuiti</li>
+        <li><a href="tools/paroleitaliane/README.md">paroleitaliane</a> — dizionario italiano (API)</li>
+      </ul>
+    </div>
+    <div class="cat">
+      <h3>Qualità e audit</h3>
+      <ul>
+        <li><a href="tools/renderlint/README.md">renderlint</a> — verifica render e regressioni</li>
+        <li><a href="tools/bullpen/README.md">bullpen</a> — confronto multi-modello</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<h2 id="tutti-i-tool">Tutti i tool</h2>
 <table>
 <thead><tr><th>Tool</th><th>Cosa fa</th><th>Voto</th><th>Come si usa</th><th>Quando usarlo</th><th>Benefici</th></tr></thead>
 <tbody>
@@ -224,5 +315,14 @@ a{color:#2563eb}
 </tr>
 </tbody>
 </table>
+
+<section class="note" id="note">
+  <h2>Note operative</h2>
+  <ul>
+    <li>Percorsi base: <code>/data/.local/bin</code>, <code>/data/tools</code>, <code>/data/OpenBot/Shared</code>.</li>
+    <li>Nessuna spesa, nessun deploy: tool locali.</li>
+    <li>Schede per tool: <code>tools/&lt;nome&gt;/README.md</code> (e varianti <code>.it.md</code> / <code>.en.md</code> dove presenti).</li>
+  </ul>
+</section>
 </body>
 </html>
