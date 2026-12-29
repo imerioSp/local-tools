@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://local-tools-8an.pages.dev/sitemap.xml
