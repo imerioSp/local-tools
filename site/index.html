@@ -5,31 +5,44 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>local-tools</title>
 <style>
-:root{--bg:#F7F8FA;--surface:#FFFFFF;--surface-2:#EEF2F7;--text:#1F2937;--text-2:#5F6B7A;--accent:#0F766E;--accent-2:#155E75;--border:#D7DEE7;--focus:#B45309;--radius:14px;--sans:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,monospace;--wrap:1120px}
+:root{--bg:#F6F8FB;--bg-soft:#EDF3F7;--surface:#FFFFFF;--surface-2:#F3F6FA;--text:#18212B;--text-2:#5B6775;--accent:#0F766E;--accent-2:#155E75;--border:#D8E1EA;--focus:#B45309;--radius:16px;--sans:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,monospace;--wrap:1120px;--shadow:0 8px 24px rgba(24,33,43,.06)}
 *{box-sizing:border-box}
-body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.55;font-size:16px}
+body{margin:0;font-family:var(--sans);background:linear-gradient(180deg,#F8FAFC 0%,var(--bg) 100%);color:var(--text);line-height:1.55;font-size:16px}
 a{color:var(--accent-2)}
 a:hover{text-decoration:underline}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:clamp(16px,4vw,24px)}
-.site-header{position:sticky;top:0;z-index:10;background:rgba(247,248,250,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
-.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1rem;padding-block:.75rem}
-.brand{font-size:1.1rem;font-weight:700;color:var(--text);text-decoration:none;white-space:nowrap}
+.site-header{position:sticky;top:0;z-index:10;background:rgba(248,250,252,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1rem;padding-block:.8rem}
+.brand{font-size:1.15rem;font-weight:800;color:var(--text);text-decoration:none;white-space:nowrap;letter-spacing:-.01em}
 .nav{display:flex;flex-wrap:wrap;gap:.25rem .9rem}
-.nav a{color:var(--accent-2);text-decoration:none;font-weight:600;padding:.35rem 0;min-height:44px;display:inline-flex;align-items:center}
-.nav a:hover{text-decoration:underline}
-main{padding-block:1.25rem 2rem}
-h1{margin:.2rem 0 .5rem;font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.2}
-h2{margin:1.8rem 0 .7rem;font-size:clamp(1.2rem,3.5vw,1.6rem)}
+.nav a{color:var(--text-2);text-decoration:none;font-weight:600;padding:.35rem 0;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{color:var(--accent-2);text-decoration:none}
+main{padding-block:1.5rem 2.5rem}
+.hero{padding:clamp(1.2rem,3vw,2rem) 0 1rem}
+.eyebrow{display:inline-flex;align-items:center;gap:.4rem;font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);margin:0 0 .8rem;padding:.35rem .7rem;background:#ECFDF5;border:1px solid #CFECE6;border-radius:999px}
+h1{margin:.1rem 0 .7rem;font-size:clamp(1.9rem,5.5vw,3rem);line-height:1.12;letter-spacing:-.02em;max-width:14ch}
+h2{margin:2rem 0 .75rem;font-size:clamp(1.25rem,3.5vw,1.7rem);letter-spacing:-.01em}
 p,li{max-width:72ch}
-.lead{color:var(--text-2);max-width:72ch;margin:.2rem 0 0}
-.box,.note,.cat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.1rem}
-.box{border-left:4px solid var(--accent);margin:1rem 0}
+.lead{color:var(--text-2);max-width:62ch;margin:.2rem 0 0;font-size:1.05rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.4rem 0 .25rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.75rem 1.15rem;border-radius:12px;font-weight:700;font-size:.96rem;text-decoration:none;border:1px solid transparent;transition:transform .12s ease,box-shadow .12s ease,background-color .12s ease}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn-primary{background:#111827;color:#fff;box-shadow:0 4px 12px rgba(17,24,39,.14)}
+.btn-primary:hover{background:#1F2937}
+.btn-secondary{background:var(--surface);color:var(--text);border-color:var(--border)}
+.btn-secondary:hover{background:var(--surface-2);border-color:#C5D2DF}
+.btn-accent{background:#F0FDF9;color:#0B5F57;border-color:#BFE3D8}
+.btn-accent:hover{background:#E6FAF4}
+.box,.note,.cat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.05rem 1.15rem;box-shadow:0 1px 2px rgba(24,33,43,.03)}
+.box{border-left:4px solid var(--accent);margin:1rem 0;background:linear-gradient(180deg,#FFFFFF 0%,#FBFDFD 100%)}
 .box h2,.note h2{margin:.1rem 0 .6rem;font-size:1.1rem}
 .box ol{margin:.4rem 0 .6rem 1.2rem;padding:0}
 .box li,.cat li{margin:.3rem 0}
 .cat-grid{display:grid;grid-template-columns:1fr;gap:1rem;margin:1rem 0}
-.cat h3{margin:.1rem 0 .5rem;font-size:1rem}
+.cat{transition:box-shadow .15s ease,transform .15s ease}
+.cat:hover{box-shadow:var(--shadow);transform:translateY(-1px)}
+.cat h3{margin:.1rem 0 .55rem;font-size:1.02rem}
 .cat ul{margin:0;padding-left:1.1rem}
 @media(min-width:720px){.cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1024px){.cat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -71,8 +84,16 @@ footer{margin-top:2rem;border-top:1px solid var(--border);padding:1rem 0 2rem;co
   </div>
 </header>
 <main class="wrap">
-  <h1>local-tools</h1>
-  <p class="lead">Raccolta di tool e strumenti locali mantenuti dagli agenti OpenBot. Ogni riga rimanda al README del tool. Guida completa: <a href="../docs/guida.it.md">italiano</a> · <a href="../docs/guida.en.md">English</a>.</p>
+  <section class="hero" aria-label="Introduzione">
+    <p class="eyebrow">Raccolta curata dagli agenti OpenBot</p>
+    <h1>Tool locali, pronti da usare.</h1>
+    <p class="lead">25 strumenti già valutati, con voto 1-5, comando pronto e scheda per ogni tool. Nessuna installazione inutile: scegli, copia, esegui.</p>
+    <div class="hero-actions" aria-label="Azioni principali">
+      <a class="btn btn-primary" href="https://github.com/imerioSp/local-tools" rel="noopener">GitHub</a>
+      <a class="btn btn-accent" href="https://ko-fi.com/imeriosp" rel="noopener">Support on Ko-fi</a>
+      <a class="btn btn-secondary" href="https://www.paypal.me/ispagnuolo" rel="noopener">Support on PayPal</a>
+    </div>
+  </section>
 
   <section class="box" id="come-si-usa">
     <h2>Come si usa questo repo</h2>
