@@ -92,6 +92,16 @@ Quello che resta identico (il redesign non rompe niente):
 
 Stimo l'implementazione in circa 60 righe da aggiungere all'HTML esistente (30 CSS, 30 markup), zero dipendenze.
 
+## 6-bis. Footer, pagine legali e multilingua (ispirazione: openbot-scripts.pages.dev)
+
+Aggiunte in coda alla pagina, stesso stile, sempre un solo file HTML e nessun JS obbligatorio:
+
+- **Footer** con tre gruppi su una riga (wrap su mobile):
+  - **Donazione**: `Supporta il progetto · Ko-fi · PayPal` — due semplici `<a>` a `https://ko-fi.com/imeriosp` e `https://www.paypal.me/ispagnuolo`, come su openbot-scripts. Nessun widget, nessun embed.
+  - **Pagine legali**: link a `privacy.html`, `termini.html`, `cookies.html`, pagine statiche minime nella stessa cartella `site/`, testo semplice (titolare: Imerio Spagnuolo, contatto e issue su GitHub `imerioSp/local-tools`), dichiarazione "nessun cookie, nessun tracker, nessun dato raccolto".
+  - **Selettore lingua**: `it · en` come link. `it` = pagina corrente (già in italiano); `en` = guida inglese `docs/guida.en.md`. La pagina resta **interamente leggibile senza JavaScript**: niente toggle che nasconde il testo, il selettore è solo navigazione. Un eventuale JS facoltativo (memory della lingua via `localStorage`) resta fuori dal disegno minimo.
+- **Nessun banner cookie**: non ci sono cookie, quindi nessun consenso da chiedere; la pagina cookies.html lo spiega.
+
 ## 7. Cosa non si fa (esplicito)
 
 - Nessuna pagina in inglese separata, nessun motore di ricerca interno, nessun cambio di struttura di cartelle.
