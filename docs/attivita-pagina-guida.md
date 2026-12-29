@@ -25,6 +25,16 @@ Dare a chiunque apra il repo una pagina unica, leggibile anche senza installare 
 2. Orchestratore dà l'ok sul disegno.
 3. Con l'ok, Antigravity CLI implementa; poi commit e review.
 
+## Chiusura (2026-12-29)
+Implementazione completata da Antigravity CLI, solo locale, nessuna spesa, nessun deploy:
+- `21a7f6b` — disegno UX in `docs/ux-how-to-use.md` (ok dato da Orchestratore).
+- `7313e9d` — `site/index.html`: nav ad anchor, box "Come si usa" in 4 passi, 5 categorie con tutti i 25 tool mappati, note operative; tabella dei 25 tool identica al byte, zero JavaScript (+99 righe, 228 → 327).
+- `6f38c61` — aggiornamento attività con input ispirazione openbot-scripts.
+- `e3d77e1` — ispirazione openbot-scripts.pages.dev: footer con donazione Ko-fi/PayPal (link semplici, niente widget), selettore lingua it · en, link Privacy · Termini · Cookie, nota "nessun cookie, nessun tracker"; nuove pagine statiche `site/privacy.html` (GDPR art. 13, titolare Imerio Spagnuolo), `site/termini.html` (licenza rimandata al LICENSE del repo), `site/cookies.html`.
+- Verifiche: nessun `<script>` nelle 4 pagine, tabella con 150 celle (25 tool × 6 colonne), link Ko-fi/PayPal coerenti con l'owner.
+
+Aperto: deploy (decisione di Imerio) e review del testo legale.
+
 ## Aggiornamento 2026-12-29 (richiesta Imerio)
 Prendere ispirazione da https://openbot-scripts.pages.dev/ per:
 - **Donazione**: link semplici Ko-fi e PayPal in footer (niente widget, nessun tracciamento).
