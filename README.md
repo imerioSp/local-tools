@@ -6,6 +6,12 @@ Questo repository è un catalogo di tool locali usati dagli agenti OpenBot. È p
 - Schede dettagliate per tool: `tools/<nome>/README.md` (italiano) e `tools/<nome>/README.en.md` (inglese)
 - Guide: `docs/guida.it.md`, `docs/guida.en.md`
 
+## Supporta il progetto
+
+- Ko-fi: https://ko-fi.com/imeriosp
+- PayPal: https://www.paypal.me/ispagnuolo
+- GitHub Sponsors: https://github.com/sponsors/imerioSp
+
 ## Struttura del repo
 
 ```
