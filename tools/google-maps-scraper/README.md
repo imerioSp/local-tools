@@ -14,6 +14,17 @@ Scraper di Google Maps con CLI, REST e MCP, con modalità veloce senza browser. 
 - Esempio: `google-maps-scraper -input queries.txt -results out.csv -fast-mode -depth 1 -zoom 15 -radius 2000 -geo '37.98376,23.72784'`
 - Usare rispettando i termini di servizio di Google.
 
+## Installazione
+
+Scarica il binario della release `v1.33.0` (linux-amd64, verifica il checksum in `checksums.txt`) dalla pagina [releases](https://github.com/gosom/google-maps-scraper/releases) e posizionalo in `~/.local/bin/google-maps-scraper`.
+
+In alternativa si usa l'immagine Docker ufficiale (vedi README upstream).
+
+## Requisiti
+
+- Nessuno per il binario statico (oppure Docker).
+- Rispettare i termini di servizio di Google.
+
 ## Perché integrarlo / Limiti
 Ottimo per ricerche di mercato e attività locali. Richiede rispetto dei termini di Google.
 

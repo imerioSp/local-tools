@@ -12,6 +12,19 @@ SDK ufficiale Python per creare server e client MCP. Licenza MIT.
 - Versione installata: `4.1.2` (pacchetto Python `mcp` 2.4.1)
 - Nota: in mcp 2.x, `FastMCP` è rinominato `MCPServer`
 
+## Installazione
+
+```bash
+python3 -m venv ~/.local/venvs/mcp-sdk
+~/.local/venvs/mcp-sdk/bin/pip install mcp
+```
+
+Qui `mcp` 2.4.1 (in mcp 2.x `FastMCP` è rinominato `MCPServer`).
+
+## Requisiti
+
+- Python 3 con venv.
+
 ## Perché integrarlo / Limiti
 Base per sviluppare nuovi server MCP. Licenza MIT libera.
 

@@ -12,6 +12,22 @@ Pipeline Markdown → HTML/EPUB/PDF/MOBI, con pacchetti a due livelli e verifica
 - Script di build: `build.sh`, `generate_final.py`, `package.sh`, `check-outputs.sh`
 - Versione: non specificata (n/d)
 
+## Installazione
+
+```bash
+git clone https://github.com/benhowdle89/bullpen.git
+cd bullpen
+pip install -r requirements.txt
+```
+
+Non si installa globalmente: si copia il template per ogni libro ed eseguono gli script (`build.sh`, `generate_final.py`, `package.sh`).
+
+## Requisiti
+
+- Python 3.
+- Pandoc e Vale.
+- Calibre opzionale (serve per generare i MOBI).
+
 ## Perché integrarlo / Limiti
 Utile per editori KDP e pubblicatori e-commerce. Non è un CLI globale: va copiato per ogni libro.
 

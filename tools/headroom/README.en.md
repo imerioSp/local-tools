@@ -12,6 +12,18 @@ Compresses tool, log and RAG output before sending it to the language model. Apa
 - CLI: `/data/.local/bin/headroom`
 - Installed version: `0.46.0` (installed with `uv tool headroom-ai`, also includes `headroom-cache-ttl`)
 
+## Installation
+
+```bash
+uv tool install headroom-ai
+```
+
+Installed version: `0.46.0` (commands `headroom` and `headroom-cache-ttl`).
+
+## Requirements
+
+- Python 3 and [uv](https://docs.astral.sh/uv/).
+
 ## Why integrate / Limits
 Recommended for long sessions and large output. Does not change the workflow, only shortens what the model reads.
 

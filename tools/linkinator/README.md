@@ -12,6 +12,18 @@ Checker di link rotti per HTML e URL. TypeScript/Node, licenza MIT, 1304 stelle,
 - CLI: `/data/.local/bin/linkinator`
 - Versione installata: `4.1.2` (installato come `npm -g linkinator 8.1.0`)
 
+## Installazione
+
+```bash
+npm install -g linkinator
+```
+
+Oppure, senza installazione fissa: `npx linkinator <url>`.
+
+## Requisiti
+
+- Node.js con npm.
+
 ## Perché integrarlo / Limiti
 Indispensabile per chi controlla siti o documentazione HTML. Licenza MIT libera.
 

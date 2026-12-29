@@ -12,6 +12,18 @@ Italian word lists: 1000 common words, 280k, 660k and surnames. MIT license, 495
 - Version indicated in inventory: `4.1.2`
 - Useful for ContentBot and SEO: keywords, vocabulary, text filters.
 
+## Installation
+
+No installation: the word lists are copied to a folder and read directly.
+
+```bash
+# here: /data/OpenBot/Shared/risorse-lingua/
+```
+
+## Requirements
+
+- None (plain text lists).
+
 ## Why integrate / Limits
 Word list, not an executable program: read the files directly.
 

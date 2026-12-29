@@ -15,6 +15,14 @@ Proxy that shortens command output before it reaches the model, saving context a
 - OpenCode plugin: `/data/.config/opencode/plugins/rtk.ts` (active from next agent restart)
 - `/data/.claude/CLAUDE.md` updated with `@RTK.md`
 
+## Installation
+
+Download rtk v1.4.0 (OSS edition), verify the checksum and copy it to `~/.local/bin/rtk`.
+
+## Requirements
+
+- None (static binary). The OpenCode plugin (`rtk.ts`) is optional.
+
 ## Why integrate / Limits
 Recommended for long sessions with large output. Does not change commands, only shortens output.
 

@@ -12,6 +12,18 @@ Markdown → HTML/EPUB/PDF/MOBI pipeline, with two-level packaging and output ve
 - Build scripts: `build.sh`, `generate_final.py`, `package.sh`, `check-outputs.sh`
 - Version: not specified (n/d)
 
+## Installation
+
+No global install: copy the per-book template and run its scripts.
+
+```bash
+./build.sh && ./generate_final.py && ./package.sh && ./check-outputs.sh
+```
+
+## Requirements
+
+- Python 3; Pandoc for the output formats.
+
 ## Why integrate / Limits
 Useful for KDP publishers and e-commerce publishers. Not a global CLI: copy it per book.
 

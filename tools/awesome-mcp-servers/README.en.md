@@ -11,6 +11,14 @@ Reference catalog of available MCP servers. MIT license, active.
 - Consulted as a reference catalog (no installation).
 - Version indicated in inventory: `4.1.2`
 
+## Installation
+
+No installation: it is consulted as a reference catalog.
+
+## Requirements
+
+- None (reference material).
+
 ## Why integrate / Limits
 Keep as a reference source for discovering MCP servers. Not software to install.
 

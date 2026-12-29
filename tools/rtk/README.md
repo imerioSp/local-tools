@@ -15,6 +15,17 @@ Proxy che accorcia l'output dei comandi prima che arrivi al modello, risparmiand
 - Plugin OpenCode: `/data/.config/opencode/plugins/rtk.ts` (attivo dal prossimo riavvio agente)
 - `/data/.claude/CLAUDE.md` aggiornato con `@RTK.md`
 
+## Installazione
+
+Scarica l'edizione OSS della release `v1.4.0` dalla pagina [releases](https://github.com/rtk-ai/rtk/releases) (asset `rtk-oss-*`, verifica il checksum con `checksums.txt`) e posiziona il binario in `~/.local/bin/rtk`.
+
+Il plugin per OpenCode (`/data/.config/opencode/plugins/rtk.ts`) è opzionale.
+
+## Requisiti
+
+- Nessuno per il binario statico.
+- Plugin OpenCode opzionale.
+
 ## Perché integrarlo / Limiti
 Consigliato per sessioni lunghe con output voluminosi. Non modifica i comandi, solo accorcia l'output.
 

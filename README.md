@@ -35,15 +35,15 @@ site/
 | rtk | Riduce l'output dei comandi CLI | `/data/.local/bin/rtk` | [IT](tools/rtk/README.md) · [EN](tools/rtk/README.en.md) |
 | jev-seo | Audit SEO multi-formato | `/data/tools/venvs/jev-seo` | [IT](tools/jev-seo/README.md) · [EN](tools/jev-seo/README.en.md) |
 | google-maps-scraper | Estrae dati da schede Google Maps | `/data/tools/google-maps-scraper/google-maps-scraper` | [IT](tools/google-maps-scraper/README.md) · [EN](tools/google-maps-scraper/README.en.md) |
-| pagebreak | Impaginazione Markdown → PDF/EPUB via Pandoc | `pagebreak` (npm) | [IT](tools/pagebreak/README.md) · [EN](tools/pagebreak/README.en.md) |
+| pagebreak | Impaginazione Markdown → PDF/EPUB via Pandoc | filtro `pagebreak.lua` per Pandoc | [IT](tools/pagebreak/README.md) · [EN](tools/pagebreak/README.en.md) |
 | bullpen | Pipeline Markdown → HTML/EPUB/PDF/MOBI | `/data/tools/venvs/bullpen` | [IT](tools/bullpen/README.md) · [EN](tools/bullpen/README.en.md) |
 | linkinator | Trova link rotti in un sito/pagina | `npx linkinator` | [IT](tools/linkinator/README.md) · [EN](tools/linkinator/README.en.md) |
 | design-extract | Estrae design system da una pagina | `/data/tools/venvs/design-extract` | [IT](tools/design-extract/README.md) · [EN](tools/design-extract/README.en.md) |
 | geo-optimizer-skill | Audit GEO/AEO per motori AI | `/data/tools/venvs/geo-optimizer-skill` | [IT](tools/geo-optimizer-skill/README.md) · [EN](tools/geo-optimizer-skill/README.en.md) |
 | epub_to_audiobook | Converte EPUB in audiolibro | `/data/tools/venvs/epub_to_audiobook` | [IT](tools/epub_to_audiobook/README.md) · [EN](tools/epub_to_audiobook/README.en.md) |
 | piper1-gpl | Sintesi vocale locale (TTS) | `/data/.local/bin/piper` | [IT](tools/piper1-gpl/README.md) · [EN](tools/piper1-gpl/README.en.md) |
-| renderlint | Audit qualità render (HTML/asset) | `npx renderlint` | [IT](tools/renderlint/README.md) · [EN](tools/renderlint/README.en.md) |
-| mcp-doctor | Diagnosi configurazioni MCP | `npx -y mcp-doctor` | [IT](tools/mcp-doctor/README.md) · [EN](tools/mcp-doctor/README.en.md) |
+| renderlint | Audit qualità render (HTML/asset) | `npx @yitec/renderlint` | [IT](tools/renderlint/README.md) · [EN](tools/renderlint/README.en.md) |
+| mcp-doctor | Diagnosi configurazioni MCP | `uv tool install mcp-server-lint` | [IT](tools/mcp-doctor/README.md) · [EN](tools/mcp-doctor/README.en.md) |
 | python-sdk | SDK Python per server MCP | `pip` / SDK | [IT](tools/python-sdk/README.md) · [EN](tools/python-sdk/README.en.md) |
 | servers | Server MCP di riferimento | consultazione (npm) | [IT](tools/servers/README.md) · [EN](tools/servers/README.en.md) |
 | gov-it-legal-mcp | Server MCP per leggi/giurisprudenza IT | server MCP (npm) | [IT](tools/gov-it-legal-mcp/README.md) · [EN](tools/gov-it-legal-mcp/README.en.md) |

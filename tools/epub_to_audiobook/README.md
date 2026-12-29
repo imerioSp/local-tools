@@ -13,6 +13,20 @@ Convertitore EPUB → audio/M4B con CLI e WebUI. Provider: Edge (gratis), Piper 
 - Comandi di prova: `epub-to-audiobook --doctor` e `epub-to-audiobook --preview <libro.epub>`
 - Versione indicata nell'inventario: `4.1.2`
 
+## Installazione
+
+```bash
+uv tool install epub-to-audiobook
+```
+
+Qui installato in versione 0.17.1 (comando `epub-to-audiobook`).
+
+## Requisiti
+
+- Python 3.13.
+- `uv`.
+- `ffmpeg` e `ffprobe`.
+
 ## Perché integrarlo / Limiti
 Utile per chi pubblica audiolibri. Alcuni provider (Azure, OpenAI, Gemini) possono avere costi.
 

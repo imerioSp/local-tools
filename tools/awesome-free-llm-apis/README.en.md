@@ -11,6 +11,14 @@ Catalog of permanent free LLM tiers (~15,900 stars, active, updated 27/12/2026).
 - Consulted as a reference catalog (no installation).
 - Version indicated in inventory: `4.1.2`
 
+## Installation
+
+No installation: it is consulted as a reference catalog (CC0).
+
+## Requirements
+
+- None (reference material).
+
 ## Why integrate / Limits
 Useful for finding free LLMs to use in scripts. Not an executable tool.
 

@@ -14,6 +14,20 @@ Converte documenti Office, EPUB e PDF in Markdown. È scritto in Rust con bindin
 - Toolchain C (se serve per build): `/data/tools/pandocenv` (gcc)
 - Versione installata: `0.2.5` (pacchetto Python `firecrawl-anydoc`)
 
+## Installazione
+
+```bash
+python3 -m venv ~/.local/venvs/anydoc
+~/.local/venvs/anydoc/bin/pip install firecrawl-anydoc
+```
+
+Qui è installato in `/data/tools/venvs/markitdown` (wrapper `/data/.local/bin/anydoc-py`, versione 0.2.5).
+
+## Requisiti
+
+- Python 3 con venv.
+- gcc / toolchain C solo se compili da sorgente.
+
 ## Perché integrarlo / Limiti
 Ideale per convertire documenti in Markdown senza passare da strumenti pesanti. Non copre formati fuori da Office/EPUB/PDF.
 

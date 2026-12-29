@@ -11,6 +11,14 @@ Raccolta ufficiale di server MCP di riferimento. Solo consultazione, nessuna ins
 - Si consulta come raccolta di riferimento (nessuna installazione).
 - Versione indicata nell'inventario: `4.1.2`
 
+## Installazione
+
+Nessuna installazione: è la collection ufficiale di server MCP di riferimento (sola consultazione).
+
+## Requisiti
+
+- Nessuno: consultazione.
+
 ## Perché integrarlo / Limiti
 Utile come esempio per scrivere server MCP propri. Non è un software da installare.
 

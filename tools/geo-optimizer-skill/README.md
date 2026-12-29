@@ -14,6 +14,18 @@ Audit GEO/AEO (readiness per ChatGPT, Perplexity, AI Overviews): punteggio 0-100
 - Versione installata: `4.1.2` (installato il 27/12 con `uv tool geo-optimizer-skill`)
 - Complementa `seo-audit.mjs` e Lighthouse.
 
+## Installazione
+
+```bash
+uv tool install geo-optimizer-skill
+```
+
+Installato il 27/12: fornisce i comandi `geo`, `geo-mcp` e `geo-web`.
+
+## Requisiti
+
+- Python 3 con `uv`.
+
 ## Perché integrarlo / Limiti
 Ottimo per SEO Growth e GEO. Licenza MIT libera.
 

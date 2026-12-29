@@ -11,6 +11,14 @@ Official collection of reference MCP servers. Consultation only, no installation
 - Consulted as a reference collection (no installation).
 - Version indicated in inventory: `4.1.2`
 
+## Installation
+
+No installation: it is consulted as a reference collection.
+
+## Requirements
+
+- None (reference material).
+
 ## Why integrate / Limits
 Useful as an example for writing your own MCP servers. Not software to install.
 

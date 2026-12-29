@@ -12,6 +12,14 @@ MCP server for Italian legislation (Normattiva) and administrative case law. MIT
 - No new installation needed.
 - Version: not specified (n/d)
 
+## Installation
+
+No new installation: the fork is already present (`/data/OpenBot/Shared/gov-it-legal-mcp-fork`). On another machine clone the fork.
+
+## Requirements
+
+- Node.js/npm to run the MCP server.
+
 ## Why integrate / Limits
 Essential for anyone consulting Italian laws from agents or scripts. Requires the fork already present.
 

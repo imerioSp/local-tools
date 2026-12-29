@@ -13,6 +13,20 @@ Filtro Lua per Pandoc che inserisce interruzioni di pagina (page break) in EPUB,
 - Versione installata: `3.15` (Pandoc)
 - Prova: `pandoc --version` → OK
 
+## Installazione
+
+```bash
+git clone https://github.com/pandoc-ext/pagebreak.git
+mkdir -p ~/.local/share/pandoc/filters
+cp pagebreak/pagebreak.lua ~/.local/share/pandoc/filters/
+```
+
+Uso con Pandoc: `pandoc --lua-filter pagebreak.lua ...`. Qui il filtro è in `/data/tools/pagebreak/pagebreak.lua` e Pandoc 3.15 con wrapper `/data/.local/bin/pandoc`.
+
+## Requisiti
+
+- Pandoc 3.x.
+
 ## Perché integrarlo / Limiti
 Indispensabile per chi impagina ebook o documenti con Pandoc. Richiede Pandoc installato.
 

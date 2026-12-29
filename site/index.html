@@ -62,6 +62,20 @@ th,td{padding:.65rem .75rem;text-align:left;vertical-align:top;border-bottom:1px
 th{background:var(--th-bg);color:var(--th-text);font-weight:600}
 tr:nth-child(even){background:var(--row-alt)}
 code{background:var(--code-bg);color:var(--code-text);border:1px solid var(--code-border);padding:.1rem .35rem;border-radius:.3rem;font-size:.85em;font-family:var(--mono);word-break:break-word}
+.filters{border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);padding:.5rem .85rem .7rem;margin:.75rem 0 0}
+.filters legend{font-weight:600;color:var(--text-2);padding:0 .35rem;font-size:.9rem}
+.filters input{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,1,1);white-space:nowrap}
+.filters label{display:inline-flex;align-items:center;min-height:44px;padding:.15rem .7rem;margin:.25rem .35rem .1rem 0;border:1px solid var(--btn-s-border);border-radius:999px;background:var(--btn-s-bg);color:var(--btn-s-text);font-weight:600;cursor:pointer}
+.filters input:checked+label{background:var(--btn-p-bg);color:var(--btn-p-text);border-color:var(--btn-p-bg)}
+.filters input:focus-visible+label{outline:2px solid var(--focus);outline-offset:2px}
+.filters:has(#fc-doc:checked)~.table-wrap tbody tr:not([data-cat="doc"]){display:none}
+.filters:has(#fc-web:checked)~.table-wrap tbody tr:not([data-cat="web"]){display:none}
+.filters:has(#fc-mcp:checked)~.table-wrap tbody tr:not([data-cat="mcp"]){display:none}
+.filters:has(#fc-ai:checked)~.table-wrap tbody tr:not([data-cat="ai"]){display:none}
+.filters:has(#fc-qual:checked)~.table-wrap tbody tr:not([data-cat="qual"]){display:none}
+.filters:has(#fv-5:checked)~.table-wrap tbody tr:not([data-vote="5"]){display:none}
+.filters:has(#fv-4:checked)~.table-wrap tbody tr:not([data-vote="4"]){display:none}
+.filters:has(#fv-3:checked)~.table-wrap tbody tr:not([data-vote="3"]){display:none}
 .v{display:inline-block;padding:.05rem .5rem;border-radius:999px;font-weight:700;white-space:nowrap;background:var(--badge-bg);color:var(--badge-text);border:1px solid var(--badge-border)}
 @media(max-width:959px){
   table,thead,tbody,th,td,tr{display:block;width:100%}
@@ -119,6 +133,62 @@ section[id],h2[id]{scroll-margin-top:5.5rem}
       <li>Per i dettagli apri il README del tool (link nella prima colonna).</li>
     </ol>
     <p>Guida completa: <a href="../docs/guida.it.md">docs/guida.it.md</a> (italiano) · <a href="../docs/guida.en.md">docs/guida.en.md</a> (English).</p>
+    <h3>Comandi di installazione per tool</h3>
+    <ul>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/anydoc/README.md">anydoc</a>: <code>pip install firecrawl-anydoc</code> (venv dedicato)</li>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/headroom/README.md">headroom</a>: <code>uv tool install headroom-ai</code></li>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/italia-mcp-servers/README.md">italia-mcp-servers</a>: nessuno, catalogo di consultazione</li>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/kdp-scout/README.md">kdp-scout</a>: clone del repo + <code>pip install -e .</code> (venv dedicato)</li>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/calibre/README.md">calibre</a>: già installato; su un’altra macchina usare il gestore pacchetti del sistema operativo</li>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/awesome-mcp-servers/README.md">awesome-mcp-servers</a>: nessuno, catalogo di consultazione</li>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/gov-it-legal-mcp/README.md">gov-it-legal-mcp</a>: clone del repo + <code>pip install -r requirements.txt</code> (qui fork già presente)</li>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/tools/README.md">tools (Standard Ebooks)</a>: <code>pipx install --python=3.14 standardebooks</code> (qui ambiente micromamba Python 3.14 + wrapper <code>se</code>)</li>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/piper1-gpl/README.md">piper1-gpl</a>: nessuno, CLI <code>piper-it</code> già presente</li>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/python-sdk/README.md">python-sdk</a>: <code>pip install mcp</code> (venv dedicato)</li>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/servers/README.md">servers</a>: nessuno, raccolta di consultazione</li>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/pagebreak/README.md">pagebreak</a>: copiare <code>pagebreak.lua</code> in <code>~/.local/share/pandoc/filters/</code></li>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/mcp-doctor/README.md">mcp-doctor</a>: <code>uv tool install mcp-server-lint</code></li>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/awesome-free-llm-apis/README.md">awesome-free-llm-apis</a>: nessuno, catalogo di consultazione</li>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/geo-optimizer-skill/README.md">geo-optimizer-skill</a>: <code>uv tool install geo-optimizer-skill</code></li>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/bullpen/README.md">bullpen</a>: nessuno, copiare il template per libro (nessuna installazione globale)</li>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/jev-seo/README.md">jev-seo</a>: clone del repo + <code>pip install -r requirements.txt</code></li>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/linkinator/README.md">linkinator</a>: <code>npm install -g linkinator</code></li>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/google-maps-scraper/README.md">google-maps-scraper</a>: binario della release v1.33.0, checksum verificato, in <code>~/.local/bin</code></li>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/design-extract/README.md">design-extract</a>: <code>npm install -g designlang</code></li>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/renderlint/README.md">renderlint</a>: <code>npm install -g @yitec/renderlint</code></li>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/epub_to_audiobook/README.md">epub_to_audiobook</a>: <code>uv tool install "epub-to-audiobook==0.17.1"</code></li>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/rtk/README.md">rtk</a>: binario v1.4.0 (edizione OSS, checksum verificato) in <code>~/.local/bin</code></li>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/context-mode/README.md">context-mode</a>: <code>npm install -g context-mode</code> + <code>setup --agents opencode</code></li>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/paroleitaliane/README.md">paroleitaliane</a>: nessuno, leggere direttamente gli elenchi di parole</li>
+    </ul>
+    <h3>Requisiti per tool</h3>
+    <ul>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/anydoc/README.md">anydoc</a>: Python 3 (venv); gcc solo per le build</li>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/headroom/README.md">headroom</a>: Python 3 + uv</li>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/italia-mcp-servers/README.md">italia-mcp-servers</a>: nessuno</li>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/kdp-scout/README.md">kdp-scout</a>: Python 3.10+ con venv</li>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/calibre/README.md">calibre</a>: applicazione desktop (GPL-3.0)</li>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/awesome-mcp-servers/README.md">awesome-mcp-servers</a>: nessuno</li>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/gov-it-legal-mcp/README.md">gov-it-legal-mcp</a>: Python 3.10+</li>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/tools/README.md">tools (Standard Ebooks)</a>: Python 3.14.4+ e <code>pipx</code> (Java opzionale)</li>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/piper1-gpl/README.md">piper1-gpl</a>: nessuna nuova (TTS locale)</li>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/python-sdk/README.md">python-sdk</a>: Python 3 (venv)</li>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/servers/README.md">servers</a>: nessuno</li>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/pagebreak/README.md">pagebreak</a>: Pandoc 3.x</li>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/mcp-doctor/README.md">mcp-doctor</a>: Python 3 + uv</li>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/awesome-free-llm-apis/README.md">awesome-free-llm-apis</a>: nessuno</li>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/geo-optimizer-skill/README.md">geo-optimizer-skill</a>: Python 3 + uv</li>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/bullpen/README.md">bullpen</a>: Python 3; Pandoc per i formati di output</li>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/jev-seo/README.md">jev-seo</a>: Python 3.10+ e libreria Pango; <code>TYPESAFE_API_KEY</code> solo per le valutazioni Jev (~1 centesimo/sito)</li>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/linkinator/README.md">linkinator</a>: Node.js + npm</li>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/google-maps-scraper/README.md">google-maps-scraper</a>: nessuno (binario statico); rispettare i termini di Google</li>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/design-extract/README.md">design-extract</a>: Node.js + npm</li>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/renderlint/README.md">renderlint</a>: Node.js + npm</li>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/epub_to_audiobook/README.md">epub_to_audiobook</a>: Python 3.13 + uv, <code>ffmpeg</code>/<code>ffprobe</code>; provider a pagamento opzionali</li>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/rtk/README.md">rtk</a>: nessuno (binario statico); plugin OpenCode opzionale</li>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/context-mode/README.md">context-mode</a>: Node.js + npm, runtime OpenCode</li>
+      <li><a href="https://github.com/imerioSp/local-tools/blob/main/tools/paroleitaliane/README.md">paroleitaliane</a>: nessuno (elenchi di testo semplice)</li>
+    </ul>
   </section>
 
   <section id="categorie">
@@ -179,11 +249,27 @@ section[id],h2[id]{scroll-margin-top:5.5rem}
   </section>
 
   <h2 id="tutti-i-tool">Tutti i tool</h2>
+  <fieldset class="filters">
+    <legend>Filtra per categoria</legend>
+    <input type="radio" name="f-cat" id="fc-all" checked><label for="fc-all">Tutte</label>
+    <input type="radio" name="f-cat" id="fc-doc"><label for="fc-doc">Documenti ed ebook</label>
+    <input type="radio" name="f-cat" id="fc-web"><label for="fc-web">Web e SEO</label>
+    <input type="radio" name="f-cat" id="fc-mcp"><label for="fc-mcp">MCP e sviluppo</label>
+    <input type="radio" name="f-cat" id="fc-ai"><label for="fc-ai">AI e contesto</label>
+    <input type="radio" name="f-cat" id="fc-qual"><label for="fc-qual">Qualità e audit</label>
+  </fieldset>
+  <fieldset class="filters">
+    <legend>Filtra per voto</legend>
+    <input type="radio" name="f-vote" id="fv-all" checked><label for="fv-all">Tutti</label>
+    <input type="radio" name="f-vote" id="fv-5"><label for="fv-5">5/5</label>
+    <input type="radio" name="f-vote" id="fv-4"><label for="fv-4">4/5</label>
+    <input type="radio" name="f-vote" id="fv-3"><label for="fv-3">3/5</label>
+  </fieldset>
   <div class="table-wrap">
 <table>
 <thead><tr><th>Tool</th><th>Cosa fa</th><th>Voto</th><th>Come si usa</th><th>Quando usarlo</th><th>Benefici</th></tr></thead>
 <tbody>
-<tr>
+<tr data-cat="doc" data-vote="4">
 <td data-label="Tool"><a href="https://github.com/imerioSp/local-tools/blob/main/tools/anydoc/README.md">anydoc</a></td>
 <td data-label="Cosa fa">Office/EPUB/PDF → Markdown</td>
 <td data-label="Voto" class="v">4/5</td>
@@ -191,7 +277,7 @@ section[id],h2[id]{scroll-margin-top:5.5rem}
 <td data-label="Quando usarlo">Convertire documenti in Markdown</td>
 <td data-label="Benefici">Testi pronti da pubblicare</td>
 </tr>
-<tr>
+<tr data-cat="ai" data-vote="4">
 <td data-label="Tool"><a href="https://github.com/imerioSp/local-tools/blob/main/tools/headroom/README.md">headroom</a></td>
 <td data-label="Cosa fa">Comprime output tool/log/RAG per LLM</td>
 <td data-label="Voto" class="v">4/5</td>
@@ -199,7 +285,7 @@ section[id],h2[id]{scroll-margin-top:5.5rem}
 <td data-label="Quando usarlo">Sessioni lunghe con molto output</td>
 <td data-label="Benefici">Risparmia token e contesto</td>
 </tr>
-<tr>
+<tr data-cat="mcp" data-vote="5">
 <td data-label="Tool"><a href="https://github.com/imerioSp/local-tools/blob/main/tools/italia-mcp-servers/README.md">italia-mcp-servers</a></td>
 <td data-label="Cosa fa">Catalogo MCP italiani</td>
 <td data-label="Voto" class="v">5/5</td>
@@ -207,7 +293,7 @@ section[id],h2[id]{scroll-margin-top:5.5rem}
 <td data-label="Quando usarlo">Trovare MCP italiani</td>
 <td data-label="Benefici">Riferimento servizi PA</td>
 </tr>
-<tr>
+<tr data-cat="doc" data-vote="5">
 <td data-label="Tool"><a href="https://github.com/imerioSp/local-tools/blob/main/tools/kdp-scout/README.md">kdp-scout</a></td>
 <td data-label="Cosa fa">Keyword e competitor KDP</td>
 <td data-label="Voto" class="v">5/5</td>
@@ -215,7 +301,7 @@ section[id],h2[id]{scroll-margin-top:5.5rem}
 <td data-label="Quando usarlo">Pubblicare ebook su Amazon KDP</td>
 <td data-label="Benefici">Ricerca keyword mirata</td>
 </tr>
-<tr>
+<tr data-cat="doc" data-vote="5">
 <td data-label="Tool"><a href="https://github.com/imerioSp/local-tools/blob/main/tools/calibre/README.md">calibre</a></td>
 <td data-label="Cosa fa">Gestione e conversione ebook</td>
 <td data-label="Voto" class="v">5/5</td>
@@ -223,7 +309,7 @@ section[id],h2[id]{scroll-margin-top:5.5rem}
 <td data-label="Quando usarlo">Lavorare con ebook</td>
 <td data-label="Benefici">Conversione formati libro</td>
 </tr>
-<tr>
+<tr data-cat="mcp" data-vote="4">
 <td data-label="Tool"><a href="https://github.com/imerioSp/local-tools/blob/main/tools/awesome-mcp-servers/README.md">awesome-mcp-servers</a></td>
 <td data-label="Cosa fa">Catalogo server MCP</td>
 <td data-label="Voto" class="v">4/5</td>
@@ -231,7 +317,7 @@ section[id],h2[id]{scroll-margin-top:5.5rem}
 <td data-label="Quando usarlo">Scoprire server MCP</td>
 <td data-label="Benefici">Elenco curato MCP</td>
 </tr>
-<tr>
+<tr data-cat="mcp" data-vote="5">
 <td data-label="Tool"><a href="https://github.com/imerioSp/local-tools/blob/main/tools/gov-it-legal-mcp/README.md">gov-it-legal-mcp</a></td>
 <td data-label="Cosa fa">Legislazione italiana e giurisprudenza</td>
 <td data-label="Voto" class="v">5/5</td>
@@ -239,7 +325,7 @@ section[id],h2[id]{scroll-margin-top:5.5rem}
 <td data-label="Quando usarlo">Consultare leggi italiane</td>
 <td data-label="Benefici">Norme e giurisprudenza IT</td>
 </tr>
-<tr>
+<tr data-cat="doc" data-vote="4">
 <td data-label="Tool"><a href="https://github.com/imerioSp/local-tools/blob/main/tools/tools/README.md">tools (Standard Ebooks)</a></td>
 <td data-label="Cosa fa">Toolset EPUB `se` CLI</td>
 <td data-label="Voto" class="v">4/5</td>
@@ -247,7 +333,7 @@ section[id],h2[id]{scroll-margin-top:5.5rem}
 <td data-label="Quando usarlo">Creare EPUB professionali</td>
 <td data-label="Benefici">Standard Ebooks</td>
 </tr>
-<tr>
+<tr data-cat="doc" data-vote="5">
 <td data-label="Tool"><a href="https://github.com/imerioSp/local-tools/blob/main/tools/piper1-gpl/README.md">piper1-gpl</a></td>
 <td data-label="Cosa fa">TTS locale veloce</td>
 <td data-label="Voto" class="v">5/5</td>
@@ -255,7 +341,7 @@ section[id],h2[id]{scroll-margin-top:5.5rem}
 <td data-label="Quando usarlo">Sintesi vocale locale</td>
 <td data-label="Benefici">Audio da testo senza cloud</td>
 </tr>
-<tr>
+<tr data-cat="mcp" data-vote="5">
 <td data-label="Tool"><a href="https://github.com/imerioSp/local-tools/blob/main/tools/python-sdk/README.md">python-sdk (MCP)</a></td>
 <td data-label="Cosa fa">SDK Python per server/client MCP</td>
 <td data-label="Voto" class="v">5/5</td>
@@ -263,7 +349,7 @@ section[id],h2[id]{scroll-margin-top:5.5rem}
 <td data-label="Quando usarlo">Sviluppare server MCP</td>
 <td data-label="Benefici">Standard ufficiale MCP</td>
 </tr>
-<tr>
+<tr data-cat="mcp" data-vote="4">
 <td data-label="Tool"><a href="https://github.com/imerioSp/local-tools/blob/main/tools/servers/README.md">servers (MCP reference)</a></td>
 <td data-label="Cosa fa">Raccolta server MCP di riferimento</td>
 <td data-label="Voto" class="v">4/5</td>
@@ -271,7 +357,7 @@ section[id],h2[id]{scroll-margin-top:5.5rem}
 <td data-label="Quando usarlo">Esempi per scrivere MCP</td>
 <td data-label="Benefici">Esempi di server MCP</td>
 </tr>
-<tr>
+<tr data-cat="doc" data-vote="4">
 <td data-label="Tool"><a href="https://github.com/imerioSp/local-tools/blob/main/tools/pagebreak/README.md">pagebreak</a></td>
 <td data-label="Cosa fa">Filtro Lua Pandoc per interruzioni pagina</td>
 <td data-label="Voto" class="v">4/5</td>
@@ -279,7 +365,7 @@ section[id],h2[id]{scroll-margin-top:5.5rem}
 <td data-label="Quando usarlo">Impaginare ebook/PDF con Pandoc</td>
 <td data-label="Benefici">Impaginazione documenti</td>
 </tr>
-<tr>
+<tr data-cat="mcp" data-vote="4">
 <td data-label="Tool"><a href="https://github.com/imerioSp/local-tools/blob/main/tools/mcp-doctor/README.md">mcp-doctor</a></td>
 <td data-label="Cosa fa">Diagnosi e riparazione server MCP</td>
 <td data-label="Voto" class="v">4/5</td>
@@ -287,7 +373,7 @@ section[id],h2[id]{scroll-margin-top:5.5rem}
 <td data-label="Quando usarlo">Controllare/fix configurazioni MCP</td>
 <td data-label="Benefici">Checkup MCP</td>
 </tr>
-<tr>
+<tr data-cat="ai" data-vote="4">
 <td data-label="Tool"><a href="https://github.com/imerioSp/local-tools/blob/main/tools/awesome-free-llm-apis/README.md">awesome-free-llm-apis</a></td>
 <td data-label="Cosa fa">Catalogo free tier LLM</td>
 <td data-label="Voto" class="v">4/5</td>
@@ -295,7 +381,7 @@ section[id],h2[id]{scroll-margin-top:5.5rem}
 <td data-label="Quando usarlo">Trovare LLM gratuiti</td>
 <td data-label="Benefici">Elenco provider free LLM</td>
 </tr>
-<tr>
+<tr data-cat="web" data-vote="5">
 <td data-label="Tool"><a href="https://github.com/imerioSp/local-tools/blob/main/tools/geo-optimizer-skill/README.md">geo-optimizer-skill</a></td>
 <td data-label="Cosa fa">Audit GEO/AEO (score 0-100)</td>
 <td data-label="Voto" class="v">5/5</td>
@@ -303,7 +389,7 @@ section[id],h2[id]{scroll-margin-top:5.5rem}
 <td data-label="Quando usarlo">Valutare visibilità siti su AI</td>
 <td data-label="Benefici">Fix prioritizzati SEO/GEO</td>
 </tr>
-<tr>
+<tr data-cat="qual" data-vote="4">
 <td data-label="Tool"><a href="https://github.com/imerioSp/local-tools/blob/main/tools/bullpen/README.md">bullpen</a></td>
 <td data-label="Cosa fa">Markdown → HTML/EPUB/PDF/MOBI</td>
 <td data-label="Voto" class="v">4/5</td>
@@ -311,7 +397,7 @@ section[id],h2[id]{scroll-margin-top:5.5rem}
 <td data-label="Quando usarlo">Produrre libri da Markdown</td>
 <td data-label="Benefici">Conversione e verifica ebook</td>
 </tr>
-<tr>
+<tr data-cat="web" data-vote="4">
 <td data-label="Tool"><a href="https://github.com/imerioSp/local-tools/blob/main/tools/jev-seo/README.md">jev-seo</a></td>
 <td data-label="Cosa fa">Audit SEO 52 regole, report PDF/XLSX/MD</td>
 <td data-label="Voto" class="v">4/5</td>
@@ -319,7 +405,7 @@ section[id],h2[id]{scroll-margin-top:5.5rem}
 <td data-label="Quando usarlo">Audit SEO di siti web</td>
 <td data-label="Benefici">Report SEO multi-formato</td>
 </tr>
-<tr>
+<tr data-cat="web" data-vote="5">
 <td data-label="Tool"><a href="https://github.com/imerioSp/local-tools/blob/main/tools/linkinator/README.md">linkinator</a></td>
 <td data-label="Cosa fa">Checker link rotti HTML/URL</td>
 <td data-label="Voto" class="v">5/5</td>
@@ -327,7 +413,7 @@ section[id],h2[id]{scroll-margin-top:5.5rem}
 <td data-label="Quando usarlo">Controllare link in siti/documentazione</td>
 <td data-label="Benefici">QA e CI sui link</td>
 </tr>
-<tr>
+<tr data-cat="web" data-vote="5">
 <td data-label="Tool"><a href="https://github.com/imerioSp/local-tools/blob/main/tools/google-maps-scraper/README.md">google-maps-scraper</a></td>
 <td data-label="Cosa fa">Scraper Google Maps (CLI/REST/MCP)</td>
 <td data-label="Voto" class="v">5/5</td>
@@ -335,7 +421,7 @@ section[id],h2[id]{scroll-margin-top:5.5rem}
 <td data-label="Quando usarlo">Ricerche di mercato locali</td>
 <td data-label="Benefici">Dati attività locali da Maps</td>
 </tr>
-<tr>
+<tr data-cat="web" data-vote="5">
 <td data-label="Tool"><a href="https://github.com/imerioSp/local-tools/blob/main/tools/design-extract/README.md">design-extract</a></td>
 <td data-label="Cosa fa">Estrae design system (token, colori, componenti)</td>
 <td data-label="Voto" class="v">5/5</td>
@@ -343,7 +429,7 @@ section[id],h2[id]{scroll-margin-top:5.5rem}
 <td data-label="Quando usarlo">Analizzare design di pagine web</td>
 <td data-label="Benefici">Token CSS/FIGMA/Tailwind</td>
 </tr>
-<tr>
+<tr data-cat="qual" data-vote="4">
 <td data-label="Tool"><a href="https://github.com/imerioSp/local-tools/blob/main/tools/renderlint/README.md">renderlint</a></td>
 <td data-label="Cosa fa">Lint UI renderizzata (contrasto, overflow, a11y)</td>
 <td data-label="Voto" class="v">4/5</td>
@@ -351,7 +437,7 @@ section[id],h2[id]{scroll-margin-top:5.5rem}
 <td data-label="Quando usarlo">Verificare interfacce utente prima della consegna</td>
 <td data-label="Benefici">Fix suggeriti e screenshot</td>
 </tr>
-<tr>
+<tr data-cat="doc" data-vote="4">
 <td data-label="Tool"><a href="https://github.com/imerioSp/local-tools/blob/main/tools/epub_to_audiobook/README.md">epub_to_audiobook</a></td>
 <td data-label="Cosa fa">EPUB → audio/M4B (Edge/Piper/Azure/OpenAI/Gemini)</td>
 <td data-label="Voto" class="v">4/5</td>
@@ -359,7 +445,7 @@ section[id],h2[id]{scroll-margin-top:5.5rem}
 <td data-label="Quando usarlo">Produrre audiolibri da EPUB</td>
 <td data-label="Benefici">Provider gratuiti inclusi</td>
 </tr>
-<tr>
+<tr data-cat="ai" data-vote="5">
 <td data-label="Tool"><a href="https://github.com/imerioSp/local-tools/blob/main/tools/rtk/README.md">rtk</a></td>
 <td data-label="Cosa fa">Proxy accorcia output comandi per l&#x27;agente</td>
 <td data-label="Voto" class="v">5/5</td>
@@ -367,7 +453,7 @@ section[id],h2[id]{scroll-margin-top:5.5rem}
 <td data-label="Quando usarlo">Sessioni lunghe con output voluminosi</td>
 <td data-label="Benefici">Risparmia token (fino al ~72%)</td>
 </tr>
-<tr>
+<tr data-cat="ai" data-vote="5">
 <td data-label="Tool"><a href="https://github.com/imerioSp/local-tools/blob/main/tools/context-mode/README.md">context-mode</a></td>
 <td data-label="Cosa fa">Tiene output grande fuori dal contesto</td>
 <td data-label="Voto" class="v">5/5</td>
@@ -375,7 +461,7 @@ section[id],h2[id]{scroll-margin-top:5.5rem}
 <td data-label="Quando usarlo">Sessioni lunghe con molti turni</td>
 <td data-label="Benefici">Zero telemetria, riduce contesto</td>
 </tr>
-<tr>
+<tr data-cat="ai" data-vote="3">
 <td data-label="Tool"><a href="https://github.com/imerioSp/local-tools/blob/main/tools/paroleitaliane/README.md">paroleitaliane</a></td>
 <td data-label="Cosa fa">Liste parole italiane (1000 comuni, 280k, 660k, cognomi)</td>
 <td data-label="Voto" class="v">3/5</td>
@@ -387,6 +473,12 @@ section[id],h2[id]{scroll-margin-top:5.5rem}
 </table>
   </div>
 
+
+  <section class="note" id="altri-strumenti">
+    <h2>Altri strumenti utili</h2>
+    <p>Oltre a questa raccolta, c'è anche <a href="https://openbot-scripts.pages.dev/" rel="noopener">openbot-scripts</a>: un repository open source di script CLI in Python e skill riutilizzabili per agenti AI, nati dai progetti OpenBot e Grok Bot.</p>
+    <p><a class="btn btn-secondary" href="https://openbot-scripts.pages.dev/" rel="noopener">Apri openbot-scripts →</a></p>
+  </section>
   <section class="note" id="note">
     <h2>Note operative</h2>
     <ul>

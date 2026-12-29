@@ -14,6 +14,18 @@ GEO/AEO audit (readiness for ChatGPT, Perplexity, AI Overviews): score 0-100, 20
 - Installed version: `4.1.2` (installed 27/12 with `uv tool geo-optimizer-skill`)
 - Complements `seo-audit.mjs` and Lighthouse.
 
+## Installation
+
+```bash
+uv tool install geo-optimizer-skill
+```
+
+Commands after install: `geo`, `geo-mcp`, `geo-web`.
+
+## Requirements
+
+- Python 3 and [uv](https://docs.astral.sh/uv/).
+
 ## Why integrate / Limits
 Great for SEO Growth and GEO. MIT license.
 

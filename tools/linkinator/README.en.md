@@ -12,6 +12,18 @@ Broken link checker for HTML and URLs. TypeScript/Node, MIT license, 1304 stars,
 - CLI: `/data/.local/bin/linkinator`
 - Installed version: `4.1.2` (installed as `npm -g linkinator 8.1.0`)
 
+## Installation
+
+```bash
+npm install -g linkinator
+```
+
+Installed version: `8.1.0` (wrapper `/data/.local/bin/linkinator`).
+
+## Requirements
+
+- Node.js and npm.
+
 ## Why integrate / Limits
 Essential for anyone checking sites or HTML documentation. MIT license.
 

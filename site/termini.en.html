@@ -35,6 +35,7 @@ footer{margin-top:2rem;border-top:1px solid var(--border);padding:1rem 0 2rem;co
 .foot-note{margin:.4rem 0 0;max-width:none}
 @media(min-width:720px){.foot{flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:flex-start}}
 </style>
+<script>(function(){try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=(t==='light'?'light':'dark');}catch(e){document.documentElement.dataset.theme='dark';}})();</script>
 </head>
 <body>
 <header class="site-header">
@@ -90,5 +91,6 @@ footer{margin-top:2rem;border-top:1px solid var(--border);padding:1rem 0 2rem;co
   </div>
   <div class="wrap"><p class="foot-note">Static site: no cookies, no trackers, no data collected.</p></div>
 </footer>
+<script>(function(){var b=document.getElementById('theme-toggle');if(!b)return;function u(){var d=document.documentElement.dataset.theme!=='light';b.textContent=d?'☀':'☾';b.setAttribute('aria-label',d?'Switch to light theme':'Switch to dark theme');b.setAttribute('title',d?'Switch to light theme':'Switch to dark theme');}u();b.addEventListener('click',function(){var n=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=n;try{localStorage.setItem('theme',n);}catch(e){}u();});})();</script>
 </body>
 </html>

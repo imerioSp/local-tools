@@ -11,6 +11,14 @@ Catalogo di riferimento dei server MCP disponibili. Licenza MIT, attivo.
 - Si consulta come catalogo di riferimento (nessuna installazione).
 - Versione indicata nell'inventario: `4.1.2`
 
+## Installazione
+
+Nessuna installazione: è un catalogo di sola consultazione (file Markdown).
+
+## Requisiti
+
+- Nessuno: si legge o si clona.
+
 ## Perché integrarlo / Limiti
 Da tenere come fonte di riferimento per scoprire server MCP. Non è un software da installare.
 

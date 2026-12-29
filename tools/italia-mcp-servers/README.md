@@ -12,6 +12,14 @@ Catalogo di server MCP italiani: legal-tech, fatturazione, pubblica amministrazi
 - Non è un server da installare: si legge come catalogo di riferimento.
 - Versione indicata nell'inventario: `4.1.2`
 
+## Installazione
+
+Nessuna installazione: è un catalogo di riferimento (non è un server MCP).
+
+## Requisiti
+
+- Nessuno: consultazione.
+
 ## Perché integrarlo / Limiti
 Da tenere come fonte di riferimento quando serve un MCP italiano. Non sostituisce un'installazione attiva.
 

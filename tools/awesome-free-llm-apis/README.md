@@ -11,6 +11,14 @@ Catalogo di free tier LLM permanenti (~15.900 stelle, attivo, aggiornato il 27/1
 - Si consulta come catalogo di riferimento (nessuna installazione).
 - Versione indicata nell'inventario: `4.1.2`
 
+## Installazione
+
+Nessuna installazione: è un catalogo di sola consultazione (file Markdown).
+
+## Requisiti
+
+- Nessuno: si legge o si clona.
+
 ## Perché integrarlo / Limiti
 Utile per trovare LLM gratuiti da usare negli script. Non è uno strumento eseguibile.
 

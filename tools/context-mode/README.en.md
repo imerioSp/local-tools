@@ -14,6 +14,20 @@ Plugin that keeps large tool output out of the agent's context. Local, zero tele
 - Active for OpenCode from next agent restart.
 - Version indicated in inventory: `4.1.2` (registry note: v2.2.25)
 
+## Installation
+
+```bash
+npm install -g context-mode
+setup --agents opencode
+```
+
+Installed version: `2.2.25`.
+
+## Requirements
+
+- Node.js and npm.
+- OpenCode as the agent runtime for the setup command.
+
 ## Why integrate / Limits
 Useful in long sessions with many turns and heavy tool output. In short sessions the effect is minimal but harmless.
 

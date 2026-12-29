@@ -12,6 +12,14 @@ Catalog of Italian MCP servers: legal-tech, invoicing, public administration and
 - Not a server to install: read as a reference catalog.
 - Version indicated in inventory: `4.1.2`
 
+## Installation
+
+No installation: it is consulted as a reference catalog.
+
+## Requirements
+
+- None (reference material).
+
 ## Why integrate / Limits
 Keep as a reference source when an Italian MCP is needed. Does not replace an active installation.
 

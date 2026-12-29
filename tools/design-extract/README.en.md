@@ -12,6 +12,18 @@ Extracts a complete design system from a page (DTCG tokens, typography, colors, 
 - CLI: `/data/.local/bin/designlang`
 - Installed version: `13.4.1` (installed as `npm -g designlang 13.4.1`)
 
+## Installation
+
+```bash
+npm install -g designlang
+```
+
+Installed version: `13.4.1` (wrapper `/data/.local/bin/designlang`).
+
+## Requirements
+
+- Node.js and npm.
+
 ## Why integrate / Limits
 Useful for frontend, design and accessibility. MIT license.
 

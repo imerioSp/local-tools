@@ -12,6 +12,18 @@ Lint of the rendered user interface: contrast, overflow, clipping, unlabeled con
 - CLI: `/data/.local/bin/renderlint`
 - Installed version: `4.1.2` (installed as `npm -g @yitec/renderlint 0.2.0`)
 
+## Installation
+
+```bash
+npm install -g @yitec/renderlint
+```
+
+Installed version: `0.2.0` (wrapper `/data/.local/bin/renderlint`).
+
+## Requirements
+
+- Node.js and npm.
+
 ## Why integrate / Limits
 Recommended before delivering user interfaces. MIT license.
 

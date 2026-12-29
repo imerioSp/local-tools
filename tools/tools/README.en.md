@@ -13,6 +13,15 @@ Standard Ebooks EPUB toolset, with command-line interface `se`. License not spec
 - Installed version: `4.1.2`
 - Installed on 26/12/2026.
 
+## Installation
+
+In this environment: micromamba env `/data/tools/py314` (Python 3.14) with wrapper `/data/.local/bin/se` (v4.1.2). On another machine follow the [Standard Ebooks installation manual](https://standardebooks.org/manual).
+
+## Requirements
+
+- Python 3.14 environment.
+- The tooling required by the `se` toolset (see its manual).
+
 ## Why integrate / Limits
 Ideal for producing professional EPUBs. License not specified: verify before commercial reuse.
 

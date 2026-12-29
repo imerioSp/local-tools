@@ -14,6 +14,19 @@ Plugin che tiene fuori dal contesto dell'agente l'output grande dei tool. Locale
 - Attivo per OpenCode dal prossimo riavvio dell'agente.
 - Versione indicata nell'inventario: `4.1.2` (nota registro: v2.2.25)
 
+## Installazione
+
+```bash
+npm install -g context-mode
+context-mode setup --agents opencode
+```
+
+Qui installato in versione 2.2.25; il setup passa tutti i 13 check del doctor.
+
+## Requisiti
+
+- Node.js con npm.
+
 ## Perché integrarlo / Limiti
 Utile in sessioni lunghe con molti turni e tool con output pesante. In sessioni brevi l'effetto è minimo ma innocuo.
 

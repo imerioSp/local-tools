@@ -12,6 +12,18 @@ Diagnoses and repairs MCP servers, with lint, fuzz and guard. MIT license, Pytho
 - Test command: `mcp-doctor --version`
 - Installed version: `4.1.2` (installed as `uv tool mcp-server-lint 0.50.0`)
 
+## Installation
+
+```bash
+uv tool install mcp-server-lint
+```
+
+Installed version: `0.50.0` (command `mcp-doctor`).
+
+## Requirements
+
+- Python 3 and [uv](https://docs.astral.sh/uv/).
+
 ## Why integrate / Limits
 Recommended for anyone configuring or maintaining MCP servers. MIT license.
 

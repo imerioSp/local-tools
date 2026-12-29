@@ -12,6 +12,18 @@ Sintesi vocale (TTS) locale veloce. L'ambiente ha già la CLI `piper-it` in `/da
 - Versione indicata nell'inventario: `4.1.2`
 - Nessuna installazione nuova necessaria: tool separato già presente.
 
+## Installazione
+
+```bash
+pip install piper-tts
+```
+
+Qui non serve installarlo: la CLI `piper-it` è già in `/data/.local/bin`.
+
+## Requisiti
+
+- Python 3 (sintesi vocale locale).
+
 ## Perché integrarlo / Limiti
 Ottimo per sintesi vocale locale. Licenza non specificata: verificare prima del riuso.
 

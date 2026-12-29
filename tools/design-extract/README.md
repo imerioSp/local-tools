@@ -12,6 +12,18 @@ Estrae il design system completo da una pagina (token DTCG, tipografia, colori, 
 - CLI: `/data/.local/bin/designlang`
 - Versione installata: `13.4.1` (installato come `npm -g designlang 13.4.1`)
 
+## Installazione
+
+```bash
+npm install -g designlang
+```
+
+Il pacchetto npm si chiama `designlang` e installa il comando `designlang` (qui v13.4.1, wrapper `/data/.local/bin/designlang`).
+
+## Requisiti
+
+- Node.js con npm.
+
 ## Perché integrarlo / Limiti
 Utile a frontend, designer e accessibilità. Licenza MIT libera.
 
