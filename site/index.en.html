@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>local-tools</title>
+<style>
+:root{--bg:#0B0D10;--bg-soft:#10141A;--surface:#141921;--surface-2:#1C232E;--text:#E6EDF3;--text-2:#9AA6B2;--accent:#5EEAD4;--accent-2:#38BDF8;--border:#26303D;--focus:#FBBF24;--radius:16px;--sans:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,monospace;--wrap:1120px;--shadow:0 8px 24px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.55;font-size:16px}
+a{color:var(--accent-2)}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:clamp(16px,4vw,24px)}
+.site-header{position:sticky;top:0;z-index:10;background:rgba(11,13,16,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1rem;padding-block:.8rem}
+.brand{font-size:1.15rem;font-weight:800;color:var(--text);text-decoration:none;white-space:nowrap;letter-spacing:-.01em}
+.nav{display:flex;flex-wrap:wrap;gap:.25rem .9rem}
+.nav a{color:var(--text-2);text-decoration:none;font-weight:600;padding:.35rem 0;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{color:var(--accent-2);text-decoration:none}
+main{padding-block:1.5rem 2.5rem}
+.hero{padding:clamp(1.2rem,3vw,2rem) 0 1rem}
+h1{margin:.1rem 0 .7rem;font-size:clamp(1.9rem,5.5vw,3rem);line-height:1.12;letter-spacing:-.02em;max-width:14ch}
+h2{margin:2rem 0 .75rem;font-size:clamp(1.25rem,3.5vw,1.7rem);letter-spacing:-.01em}
+p,li{max-width:72ch}
+.lead{color:var(--text-2);max-width:62ch;margin:.2rem 0 0;font-size:1.05rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.4rem 0 .25rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.75rem 1.15rem;border-radius:12px;font-weight:700;font-size:.96rem;text-decoration:none;border:1px solid transparent;transition:transform .12s ease,box-shadow .12s ease,background-color .12s ease}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn-primary{background:#5EEAD4;color:#06201D;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.btn-primary:hover{background:#99F6E4}
+.btn-secondary{background:#1C232E;color:#E6EDF3;border-color:#334155}
+.btn-secondary:hover{background:#252E3C;border-color:#334155}
+.btn-accent{background:#1C232E;color:#5EEAD4;border-color:#334155}
+.btn-accent:hover{background:#252E3C}
+.box,.note,.cat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.05rem 1.15rem;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.box{border-left:4px solid var(--accent);margin:1rem 0;background:var(--surface)}
+.box h2,.note h2{margin:.1rem 0 .6rem;font-size:1.1rem}
+.box ol{margin:.4rem 0 .6rem 1.2rem;padding:0}
+.box li,.cat li{margin:.3rem 0}
+.cat-grid{display:grid;grid-template-columns:1fr;gap:1rem;margin:1rem 0}
+.cat{transition:box-shadow .15s ease,transform .15s ease}
+.cat:hover{box-shadow:var(--shadow);transform:translateY(-1px)}
+.cat h3{margin:.1rem 0 .55rem;font-size:1.02rem}
+.cat ul{margin:0;padding-left:1.1rem}
+@media(min-width:720px){.cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){.cat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1rem 0}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;font-size:.95rem}
+th,td{padding:.65rem .75rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--border)}
+th{background:#1A222C;color:#CBD5E1;font-weight:600}
+tr:nth-child(even){background:var(--surface-2)}
+code{background:#16202A;color:#99F6E4;border:1px solid #253342;padding:.1rem .35rem;border-radius:.3rem;font-size:.85em;font-family:var(--mono);word-break:break-word}
+.v{display:inline-block;padding:.05rem .5rem;border-radius:999px;font-weight:700;background:#0F2A24;color:#6EE7B7;border:1px solid #1D5C4B}
+@media(max-width:959px){
+  table,thead,tbody,th,td,tr{display:block;width:100%}
+  thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,1,1);white-space:nowrap;border:0}
+  tr{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:.85rem;padding:.25rem 0;overflow:hidden}
+  tr:nth-child(even){background:var(--surface)}
+  td{display:grid;grid-template-columns:minmax(7.5rem,38%) 1fr;gap:.5rem;padding:.55rem .85rem;border-bottom:1px solid var(--border);align-items:start}
+  td:last-child{border-bottom:0}
+  td::before{content:attr(data-label);font-weight:700;color:var(--text-2);font-size:.88rem}
+  td[data-label="Tool"]{font-size:1rem}
+}
+footer{margin-top:2rem;border-top:1px solid var(--border);padding:1rem 0 2rem;color:var(--text-2);font-size:.92rem}
+.foot{display:flex;flex-direction:column;gap:.6rem}
+.foot a{min-height:44px;display:inline-flex;align-items:center}
+.foot-links{display:flex;flex-wrap:wrap;gap:.2rem .9rem;align-items:center}
+.foot-note{margin:.4rem 0 0;max-width:none}
+@media(min-width:720px){.foot{flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:flex-start}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap topbar">
+    <a class="brand" href="index.en.html">local-tools</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#come-si-usa">How to use</a>
+      <a href="#categorie">Categories</a>
+      <a href="#tutti-i-tool">All tools</a>
+      <a href="#note">Notes</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero" aria-label="Introduction">
+    <h1>Local tools, ready to use.</h1>
+    <p class="lead">25 tools already rated 1-5, with a ready-to-run command and a card for each tool. No unnecessary installation: choose, copy, run.</p>
+    <div class="hero-actions" aria-label="Main actions">
+      <a class="btn btn-primary" href="https://github.com/imerioSp/local-tools" rel="noopener">GitHub</a>
+      <a class="btn btn-accent" href="https://ko-fi.com/imeriosp" rel="noopener">Support on Ko-fi</a>
+      <a class="btn btn-secondary" href="https://www.paypal.me/ispagnuolo" rel="noopener">Support on PayPal</a>
+    </div>
+  </section>
+
+  <section class="box" id="come-si-usa">
+    <h2>How to use this repo</h2>
+    <ol>
+      <li>Choose the tool from the table (1-5 rating in the <em>Rating</em> column).</li>
+      <li>Copy the command from the <em>How to use</em> column.</li>
+      <li>Run the command in the terminal.</li>
+      <li>For details, open the tool's README (link in the first column).</li>
+    </ol>
+    <p>Complete guide: <a href="../docs/guida.it.md">docs/guida.it.md</a> (Italian) · <a href="../docs/guida.en.md">docs/guida.en.md</a> (English).</p>
+  </section>
+
+  <section id="categorie">
+    <h2>Choose by category</h2>
+    <p>Shortcut by need: each tool appears in one category only. For the full list see the <a href="#tutti-i-tool">table below</a>.</p>
+    <div class="cat-grid">
+      <div class="cat">
+        <h3>Documents and ebooks</h3>
+        <ul>
+          <li><a href="tools/anydoc/README.md">anydoc</a> — documents in Markdown</li>
+          <li><a href="tools/calibre/README.md">calibre</a> — ebook management and conversion</li>
+          <li><a href="tools/pagebreak/README.md">pagebreak</a> — typesetting with Pandoc</li>
+          <li><a href="tools/tools/README.md">tools (Standard Ebooks)</a> — EPUB toolset <code>se</code></li>
+          <li><a href="tools/kdp-scout/README.md">kdp-scout</a> — KDP keywords and competitors</li>
+          <li><a href="tools/epub_to_audiobook/README.md">epub_to_audiobook</a> — from EPUB to audiobook</li>
+          <li><a href="tools/piper1-gpl/README.md">piper1-gpl</a> — local text-to-speech</li>
+        </ul>
+      </div>
+      <div class="cat">
+        <h3>Web and SEO</h3>
+        <ul>
+          <li><a href="tools/jev-seo/README.md">jev-seo</a> — multi-format SEO audit</li>
+          <li><a href="tools/geo-optimizer-skill/README.md">geo-optimizer-skill</a> — GEO/AEO audit</li>
+          <li><a href="tools/linkinator/README.md">linkinator</a> — broken link check</li>
+          <li><a href="tools/google-maps-scraper/README.md">google-maps-scraper</a> — local business data</li>
+          <li><a href="tools/design-extract/README.md">design-extract</a> — design system extraction</li>
+        </ul>
+      </div>
+      <div class="cat">
+        <h3>MCP and development</h3>
+        <ul>
+          <li><a href="tools/italia-mcp-servers/README.md">italia-mcp-servers</a> — Italian MCP catalog</li>
+          <li><a href="tools/awesome-mcp-servers/README.md">awesome-mcp-servers</a> — MCP server catalog</li>
+          <li><a href="tools/gov-it-legal-mcp/README.md">gov-it-legal-mcp</a> — Italian laws and case law</li>
+          <li><a href="tools/python-sdk/README.md">python-sdk</a> — Python SDK for MCP</li>
+          <li><a href="tools/servers/README.md">servers</a> — reference MCP servers</li>
+          <li><a href="tools/mcp-doctor/README.md">mcp-doctor</a> — MCP configuration diagnosis</li>
+        </ul>
+      </div>
+      <div class="cat">
+        <h3>AI and context</h3>
+        <ul>
+          <li><a href="tools/headroom/README.md">headroom</a> — compresses output for LLMs</li>
+          <li><a href="tools/rtk/README.md">rtk</a> — reduces CLI command output</li>
+          <li><a href="tools/context-mode/README.md">context-mode</a> — handles large output</li>
+          <li><a href="tools/awesome-free-llm-apis/README.md">awesome-free-llm-apis</a> — free LLM catalog</li>
+          <li><a href="tools/paroleitaliane/README.md">paroleitaliane</a> — Italian dictionary (API)</li>
+        </ul>
+      </div>
+      <div class="cat">
+        <h3>Quality and audit</h3>
+        <ul>
+          <li><a href="tools/renderlint/README.md">renderlint</a> — render and regression checks</li>
+          <li><a href="tools/bullpen/README.md">bullpen</a> — multi-model comparison</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <h2 id="tutti-i-tool">All tools</h2>
+  <div class="table-wrap">
+<table>
+<thead><tr><th>Tool</th><th>What it does</th><th>Rating</th><th>How to use</th><th>When to use it</th><th>Benefits</th></tr></thead>
+<tbody>
+<tr>
+<td data-label="Tool"><a href="tools/anydoc/README.md">anydoc</a></td>
+<td data-label="What it does">Office/EPUB/PDF → Markdown</td>
+<td data-label="Rating" class="v">4/5</td>
+<td data-label="How to use"><code>`/data/.local/bin/anydoc-py`</code></td>
+<td data-label="When to use it">Converting documents to Markdown</td>
+<td data-label="Benefits">Texts ready to publish</td>
+</tr>
+<tr>
+<td data-label="Tool"><a href="tools/headroom/README.md">headroom</a></td>
+<td data-label="What it does">Compresses tool/log/RAG output for LLMs</td>
+<td data-label="Rating" class="v">4/5</td>
+<td data-label="How to use"><code>`/data/.local/bin/headroom`</code></td>
+<td data-label="When to use it">Long sessions with lots of output</td>
+<td data-label="Benefits">Saves tokens and context</td>
+</tr>
+<tr>
+<td data-label="Tool"><a href="tools/italia-mcp-servers/README.md">italia-mcp-servers</a></td>
+<td data-label="What it does">Italian MCP catalog</td>
+<td data-label="Rating" class="v">5/5</td>
+<td data-label="How to use"><code>Consultation (no installation needed)</code></td>
+<td data-label="When to use it">Finding Italian MCPs</td>
+<td data-label="Benefits">Reference for PA services</td>
+</tr>
+<tr>
+<td data-label="Tool"><a href="tools/kdp-scout/README.md">kdp-scout</a></td>
+<td data-label="What it does">KDP keywords and competitors</td>
+<td data-label="Rating" class="v">5/5</td>
+<td data-label="How to use"><code>`/data/tools/venvs/kdp-scout`</code></td>
+<td data-label="When to use it">Publishing ebooks on Amazon KDP</td>
+<td data-label="Benefits">Targeted keyword research</td>
+</tr>
+<tr>
+<td data-label="Tool"><a href="tools/calibre/README.md">calibre</a></td>
+<td data-label="What it does">Ebook management and conversion</td>
+<td data-label="Rating" class="v">5/5</td>
+<td data-label="How to use"><code>`/data/tools`</code></td>
+<td data-label="When to use it">Working with ebooks</td>
+<td data-label="Benefits">Book format conversion</td>
+</tr>
+<tr>
+<td data-label="Tool"><a href="tools/awesome-mcp-servers/README.md">awesome-mcp-servers</a></td>
+<td data-label="What it does">MCP server catalog</td>
+<td data-label="Rating" class="v">4/5</td>
+<td data-label="How to use"><code>Consultation (no installation needed)</code></td>
+<td data-label="When to use it">Discovering MCP servers</td>
+<td data-label="Benefits">Curated MCP list</td>
+</tr>
+<tr>
+<td data-label="Tool"><a href="tools/gov-it-legal-mcp/README.md">gov-it-legal-mcp</a></td>
+<td data-label="What it does">Italian legislation and case law</td>
+<td data-label="Rating" class="v">5/5</td>
+<td data-label="How to use"><code>`/data/OpenBot/Shared/gov-it-legal-mcp-fork`</code></td>
+<td data-label="When to use it">Consulting Italian laws</td>
+<td data-label="Benefits">Italian laws and case law</td>
+</tr>
+<tr>
+<td data-label="Tool"><a href="tools/tools/README.md">tools (Standard Ebooks)</a></td>
+<td data-label="What it does">EPUB `se` CLI toolset</td>
+<td data-label="Rating" class="v">4/5</td>
+<td data-label="How to use"><code>`/data/.local/bin/se`</code></td>
+<td data-label="When to use it">Creating professional EPUBs</td>
+<td data-label="Benefits">Standard Ebooks</td>
+</tr>
+<tr>
+<td data-label="Tool"><a href="tools/piper1-gpl/README.md">piper1-gpl</a></td>
+<td data-label="What it does">Fast local TTS</td>
+<td data-label="Rating" class="v">5/5</td>
+<td data-label="How to use"><code>`/data/.local/bin` (piper-it)</code></td>
+<td data-label="When to use it">Local text-to-speech</td>
+<td data-label="Benefits">Audio from text without cloud</td>
+</tr>
+<tr>
+<td data-label="Tool"><a href="tools/python-sdk/README.md">python-sdk (MCP)</a></td>
+<td data-label="What it does">Python SDK for MCP servers/clients</td>
+<td data-label="Rating" class="v">5/5</td>
+<td data-label="How to use"><code>`/data/tools/venvs/mcp-sdk`</code></td>
+<td data-label="When to use it">Developing MCP servers</td>
+<td data-label="Benefits">Official MCP standard</td>
+</tr>
+<tr>
+<td data-label="Tool"><a href="tools/servers/README.md">servers (MCP reference)</a></td>
+<td data-label="What it does">Reference MCP server collection</td>
+<td data-label="Rating" class="v">4/5</td>
+<td data-label="How to use"><code>Consultation (no installation needed)</code></td>
+<td data-label="When to use it">Examples for writing MCPs</td>
+<td data-label="Benefits">MCP server examples</td>
+</tr>
+<tr>
+<td data-label="Tool"><a href="tools/pagebreak/README.md">pagebreak</a></td>
+<td data-label="What it does">Pandoc Lua filter for page breaks</td>
+<td data-label="Rating" class="v">4/5</td>
+<td data-label="How to use"><code>`/data/.local/bin/pandoc`, `/data/tools/pagebreak/pagebreak.lua`</code></td>
+<td data-label="When to use it">Typesetting ebooks/PDFs with Pandoc</td>
+<td data-label="Benefits">Document typesetting</td>
+</tr>
+<tr>
+<td data-label="Tool"><a href="tools/mcp-doctor/README.md">mcp-doctor</a></td>
+<td data-label="What it does">MCP server diagnosis and repair</td>
+<td data-label="Rating" class="v">4/5</td>
+<td data-label="How to use"><code>`/data/.local/bin/mcp-doctor`</code></td>
+<td data-label="When to use it">Checking/fixing MCP configurations</td>
+<td data-label="Benefits">MCP checkup</td>
+</tr>
+<tr>
+<td data-label="Tool"><a href="tools/awesome-free-llm-apis/README.md">awesome-free-llm-apis</a></td>
+<td data-label="What it does">Free LLM tier catalog</td>
+<td data-label="Rating" class="v">4/5</td>
+<td data-label="How to use"><code>Consultation (no installation needed)</code></td>
+<td data-label="When to use it">Finding free LLMs</td>
+<td data-label="Benefits">Free LLM provider list</td>
+</tr>
+<tr>
+<td data-label="Tool"><a href="tools/geo-optimizer-skill/README.md">geo-optimizer-skill</a></td>
+<td data-label="What it does">GEO/AEO audit (score 0-100)</td>
+<td data-label="Rating" class="v">5/5</td>
+<td data-label="How to use"><code>`/data/.local/bin/geo`</code></td>
+<td data-label="When to use it">Evaluating site visibility on AI</td>
+<td data-label="Benefits">Prioritized SEO/GEO fixes</td>
+</tr>
+<tr>
+<td data-label="Tool"><a href="tools/bullpen/README.md">bullpen</a></td>
+<td data-label="What it does">Markdown → HTML/EPUB/PDF/MOBI</td>
+<td data-label="Rating" class="v">4/5</td>
+<td data-label="How to use"><code>Template for book (copy, don't install)</code></td>
+<td data-label="When to use it">Producing books from Markdown</td>
+<td data-label="Benefits">Ebook conversion and verification</td>
+</tr>
+<tr>
+<td data-label="Tool"><a href="tools/jev-seo/README.md">jev-seo</a></td>
+<td data-label="What it does">52-rule SEO audit, PDF/XLSX/MD report</td>
+<td data-label="Rating" class="v">4/5</td>
+<td data-label="How to use"><code>`/data/.local/bin/jevseo`</code></td>
+<td data-label="When to use it">SEO audits of websites</td>
+<td data-label="Benefits">Multi-format SEO report</td>
+</tr>
+<tr>
+<td data-label="Tool"><a href="tools/linkinator/README.md">linkinator</a></td>
+<td data-label="What it does">HTML/URL broken link checker</td>
+<td data-label="Rating" class="v">5/5</td>
+<td data-label="How to use"><code>`/data/.local/bin/linkinator`</code></td>
+<td data-label="When to use it">Checking links in sites and documentation</td>
+<td data-label="Benefits">QA and CI on links</td>
+</tr>
+<tr>
+<td data-label="Tool"><a href="tools/google-maps-scraper/README.md">google-maps-scraper</a></td>
+<td data-label="What it does">Google Maps scraper (CLI/REST/MCP)</td>
+<td data-label="Rating" class="v">5/5</td>
+<td data-label="How to use"><code>`/data/.local/bin/google-maps-scraper`</code></td>
+<td data-label="When to use it">Local market research</td>
+<td data-label="Benefits">Local business data from Maps</td>
+</tr>
+<tr>
+<td data-label="Tool"><a href="tools/design-extract/README.md">design-extract</a></td>
+<td data-label="What it does">Extracts design system (tokens, colors, components)</td>
+<td data-label="Rating" class="v">5/5</td>
+<td data-label="How to use"><code>`/data/.local/bin/designlang`</code></td>
+<td data-label="When to use it">Analyzing web page design</td>
+<td data-label="Benefits">CSS/FIGMA/Tailwind tokens</td>
+</tr>
+<tr>
+<td data-label="Tool"><a href="tools/renderlint/README.md">renderlint</a></td>
+<td data-label="What it does">Rendered UI lint (contrast, overflow, a11y)</td>
+<td data-label="Rating" class="v">4/5</td>
+<td data-label="How to use"><code>`/data/.local/bin/renderlint`</code></td>
+<td data-label="When to use it">Checking user interfaces before delivery</td>
+<td data-label="Benefits">Suggested fixes and screenshots</td>
+</tr>
+<tr>
+<td data-label="Tool"><a href="tools/epub_to_audiobook/README.md">epub_to_audiobook</a></td>
+<td data-label="What it does">EPUB → audio/M4B (Edge/Piper/Azure/OpenAI/Gemini)</td>
+<td data-label="Rating" class="v">4/5</td>
+<td data-label="How to use"><code>`epub-to-audiobook --doctor / --preview`</code></td>
+<td data-label="When to use it">Producing audiobooks from EPUB</td>
+<td data-label="Benefits">Free providers included</td>
+</tr>
+<tr>
+<td data-label="Tool"><a href="tools/rtk/README.md">rtk</a></td>
+<td data-label="What it does">Proxy that shortens command output for the agent</td>
+<td data-label="Rating" class="v">5/5</td>
+<td data-label="How to use"><code>`/data/.local/bin/rtk`</code></td>
+<td data-label="When to use it">Long sessions with voluminous output</td>
+<td data-label="Benefits">Saves tokens (up to ~72%)</td>
+</tr>
+<tr>
+<td data-label="Tool"><a href="tools/context-mode/README.md">context-mode</a></td>
+<td data-label="What it does">Keeps large output out of context</td>
+<td data-label="Rating" class="v">5/5</td>
+<td data-label="How to use"><code>`setup --agents opencode`</code></td>
+<td data-label="When to use it">Long sessions with many turns</td>
+<td data-label="Benefits">Zero telemetry, reduces context</td>
+</tr>
+<tr>
+<td data-label="Tool"><a href="tools/paroleitaliane/README.md">paroleitaliane</a></td>
+<td data-label="What it does">Italian word lists (1,000 common, 280k, 660k, surnames)</td>
+<td data-label="Rating" class="v">3/5</td>
+<td data-label="How to use"><code>`/data/OpenBot/Shared/risorse-lingua/`</code></td>
+<td data-label="When to use it">Keywords, vocabulary, text filters</td>
+<td data-label="Benefits">Italian language resource</td>
+</tr>
+</tbody>
+</table>
+  </div>
+
+  <section class="note" id="note">
+    <h2>Operational notes</h2>
+    <ul>
+      <li>Base paths: <code>/data/.local/bin</code>, <code>/data/tools</code>, <code>/data/OpenBot/Shared</code>.</li>
+      <li>No cost, no deployment: local tools.</li>
+      <li>Tool cards: <code>tools/&lt;name&gt;/README.md</code> (and <code>.it.md</code> / <code>.en.md</code> variants where present).</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="foot-links">
+      <span><strong>Language</strong>: <a href="index.html" lang="it" title="Sito in italiano">it</a> · <a href="index.en.html" aria-current="page">en</a></span>
+    </div>
+    <div class="foot-links">
+      <span><strong>Support the project</strong>: <a href="https://ko-fi.com/imeriosp" rel="noopener">Ko-fi</a> · <a href="https://www.paypal.me/ispagnuolo" rel="noopener">PayPal</a></span>
+    </div>
+    <div class="foot-links">
+      <a href="privacy.en.html">Privacy</a> · <a href="termini.en.html">Terms</a> · <a href="cookies.en.html">Cookies</a> · <a href="https://github.com/imerioSp/local-tools" rel="noopener">GitHub</a>
+    </div>
+  </div>
+  <div class="wrap"><p class="foot-note">Static site: no cookies, no trackers, no data collected.</p></div>
+</footer>
+</body>
+</html>
