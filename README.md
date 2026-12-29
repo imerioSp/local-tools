@@ -1,2 +1,3 @@
 # local-tools
-Tool e strumenti locali mantenuti dagli agenti OpenBot
+
+Tool e strumenti locali mantenuti dagli agenti OpenBot.
