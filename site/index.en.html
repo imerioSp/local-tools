@@ -51,7 +51,7 @@ p,li{max-width:72ch}
 .cat:hover{box-shadow:var(--shadow);transform:translateY(-1px)}
 .cat h3{margin:.1rem 0 .55rem;font-size:1.02rem}
 .cat ul{margin:0;padding-left:1.1rem}
-@media(min-width:720px){.cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:600px){.cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1024px){.cat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1rem 0}
 table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;font-size:.95rem}
@@ -99,8 +99,8 @@ footer{margin-top:2rem;border-top:1px solid var(--border);padding:1rem 0 2rem;co
   .nav a,.theme-toggle,.lang-toggle{font-size:.85rem;padding:.25rem .35rem}
   .brand-mark{width:24px;height:24px}
 }
-/* Target touch >=44px sui nomi tool */
-.cat li a,td[data-label="Tool"] a{min-height:44px;padding:.35rem 0}
+/* Target touch >=44px sui link contenuto */
+.cat li a,td[data-label="Tool"] a,main p a:not(.btn){display:inline-flex;align-items:center;min-height:44px;padding:.35rem 0}
 .cat li a::after,td[data-label="Tool"] a::after{content:"";position:absolute;inset:-6px 0}
 .cat li,td[data-label="Tool"]{position:relative}
 
