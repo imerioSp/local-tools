@@ -16,9 +16,11 @@ a:hover{text-decoration:underline}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:clamp(16px,4vw,24px)}
 .site-header{position:sticky;top:0;z-index:10;background:rgba(11,13,16,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
-.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1rem;padding-block:.8rem}
-.brand{font-size:1.15rem;font-weight:800;color:var(--text);text-decoration:none;white-space:nowrap;letter-spacing:-.01em}
-.nav{display:flex;flex-wrap:wrap;gap:.25rem .9rem}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1rem;padding-block:.45rem}
+.brand{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;color:#5EEAD4;text-decoration:none}
+.brand:hover{text-decoration:none;color:#99F6E4}
+.brand-mark{display:block;width:24px;height:24px}
+.nav{display:flex;flex-wrap:wrap;gap:.15rem .6rem}
 .nav a{color:var(--text-2);text-decoration:none;font-weight:600;padding:.35rem 0;min-height:44px;display:inline-flex;align-items:center}
 .nav a:hover{color:var(--accent-2);text-decoration:none}
 
@@ -120,7 +122,7 @@ footer{margin-top:2rem;border-top:1px solid var(--border);padding:1rem 0 2rem;co
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"local-tools","url":"https://local-tools-8an.pages.dev/"}</script>
 </head>
 <body>
-<a class="skip-link" href="#main">Salta al contenuto</a>
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap topbar">
     <a class="brand" href="index.en.html" aria-label="Home">
@@ -132,7 +134,7 @@ footer{margin-top:2rem;border-top:1px solid var(--border);padding:1rem 0 2rem;co
       <a href="#tutti-i-tool">All tools</a>
       <a href="#note">Notes</a>
       <a href="#other-tools">Other tools</a>
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme" aria-pressed="true">◐◐</button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme" aria-pressed="true">◐</button>
       <a class="lang-toggle" lang="it" hreflang="it" href="index.html" aria-label="It" title="It">It</a>
       <a class="lang-toggle" lang="en" hreflang="en" href="index.en.html" aria-current="page" aria-label="En" title="En">En</a>
     </nav>
